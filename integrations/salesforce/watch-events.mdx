@@ -1,5 +1,5 @@
 ---
-title: "Track Guest Activity and Events in Salesforce"
+title: "Track Guest Events and Session Activity in Salesforce"
 sidebarTitle: "Watch Events"
 description: "Use the Apizee Events panel in Salesforce to monitor SMS delivery, guest consent, camera access, and session milestones in real time."
 ---
@@ -13,7 +13,7 @@ The Apizee widget in Salesforce includes an **Events** panel that gives you a re
     On the Contact, Lead, or Case record, scroll to the **Apizee** section in the page layout.
   </Step>
   <Step title="Click the Events button">
-    In the upper area of the Apizee section, click the **Events** button (the clock/timeline icon).
+    In the upper area of the Apizee section, click the **Évènements** button (the clock/timeline icon).
   </Step>
   <Step title="Review the event list">
     The panel displays a timestamped list of every event logged for the current session.
@@ -34,6 +34,10 @@ The table below describes every event you may see in the Events panel and what e
 | **enter room** | The guest clicked **Join session** and the video assistance session has started. |
 | **snapshot from** | You (the agent) captured a picture of the guest's video feed. The snapshot was sent to your Apizee portal. |
 | **est parti** | The guest ended the session and left the video room. |
+
+<Note>
+  The event names **Sms envoyé**, **a rejoint la conversation**, and **est parti** are the actual system event names as they appear in the panel. They are displayed in French regardless of your Salesforce interface language.
+</Note>
 
 <Tip>
   Use the Events panel to diagnose a stuck guest. For example, if you see **Sms envoyé** but not **a rejoint la conversation** after a few minutes, ask the guest to check their SMS inbox or resend the invitation.
