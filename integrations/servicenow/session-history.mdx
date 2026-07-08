@@ -1,0 +1,68 @@
+---
+title: "View Past Video Call History in ServiceNow"
+sidebarTitle: "Session History"
+description: "Access the Apizee Sessions tab, activity feed events, and snapshot attachments for every video call linked to a ServiceNow incident or case."
+---
+
+Every video call you start from a ServiceNow incident or case record is automatically linked back to that record. You can review a full history of past and ongoing sessions, see timestamped call events in the activity feed, and find any snapshots taken during a session attached directly to the record.
+
+## View session history — Modern UI (CSM / ITSM Workspace)
+
+Each time you start a video call from a case or incident, an **Apizee Session** entry is created and linked to that record.
+
+<Steps>
+  <Step title="Open the Case or Incident details page">
+    Navigate to the case or incident whose video history you want to review and open its detail page.
+  </Step>
+  <Step title="Click the Apizee Sessions tab">
+    In the upper tabs menu, click **Apizee Sessions**.
+
+    <Note>
+      The **Apizee Sessions** tab may be hidden by default. If you do not see it, click the arrow at the end of the upper tabs menu to reveal additional tabs.
+    </Note>
+  </Step>
+  <Step title="Review the session list">
+    The panel displays all past and ongoing Apizee video calls linked to this record, including session metadata.
+  </Step>
+</Steps>
+
+## View session history — Classic UI
+
+<Steps>
+  <Step title="Open the Case or Incident details page">
+    Navigate to the case or incident in the Classic UI and open its detail page.
+  </Step>
+  <Step title="Scroll to the Apizee Sessions tab">
+    Scroll down to the lower portion of the page and click the **Apizee Sessions** tab.
+  </Step>
+  <Step title="Review the session list">
+    All video calls linked to this record are listed in the tab.
+  </Step>
+</Steps>
+
+## Activity feed events
+
+In addition to the Sessions tab, ServiceNow logs call milestones directly to the incident or case activity feed.
+
+### Call started
+When an agent starts a new video call from the record, the start date and time of the call are automatically inserted into the activity feed.
+
+### Call ended
+When the guest or the agent ends the call, a timestamped **call ended** event is automatically inserted into the activity feed.
+
+<Note>
+  In the Classic UI, the activity feed is located in the **Notes** tab on the Case or Incident detail page.
+</Note>
+
+## Snapshots attached to the record
+
+During a video session, the agent (Fulfiller) can capture snapshots of the guest's front or rear camera feed. Each snapshot is handled automatically:
+
+- The image is uploaded to the **Attachments** section of the Case or Incident.
+- A corresponding event is added to the activity feed with a timestamp.
+
+This means every visual evidence captured during the session is permanently linked to the incident or case for future reference — no manual upload required.
+
+<Tip>
+  Use snapshots to document visible damage, error screens, or physical conditions during a support call. They appear as standard ServiceNow attachments, so they can be included in case reports or downloaded by other team members.
+</Tip>

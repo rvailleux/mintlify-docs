@@ -1,0 +1,152 @@
+---
+title: "Set Up Online Billing for Teleconsultations"
+sidebarTitle: "Online Billing"
+description: "Activate Stripe-integrated billing in Apizee Telehealth to charge patients individually, via a business account, or both."
+---
+
+Apizee Telehealth includes an integrated online billing feature that lets practitioners charge patients directly for teleconsultations — without leaving the platform. Billing is powered by [Stripe](https://stripe.com/), a secure payment platform. This feature is exclusive to Apizee Telehealth and is not available in Meetings or Video Assistance.
+
+<Note>
+  You must activate billing in the Apizee portal before any practitioner can bill a patient. Apizee does not depend on Stripe's future updates, so minor differences may appear between these instructions and the current Stripe interface.
+</Note>
+
+## Billing modes
+
+Apizee Telehealth supports three billing configurations:
+
+| Mode | Description |
+|---|---|
+| **Business account** | Payments are transferred to the bank account of your organization (clinic, hospital, care home, etc.). |
+| **Individual account** | Payments are transferred directly to the practitioner's personal bank account via their Stripe profile. |
+| **Business & individual combined** | Practitioners who work for both a structure and independently can choose the destination account at billing time. |
+
+## Activate the billing feature
+
+This step is performed by an **administrator**.
+
+<Steps>
+  <Step title="Open the Billing tab">
+    In the left-hand menu, click **Company**, then **Company account**. Click the **Billing** tab.
+  </Step>
+  <Step title="Choose your billing mode">
+    You will see three options:
+    - **Transfer to business account**
+    - **Transfer to individual account**
+    - **Business & individual** (both)
+  </Step>
+  <Step title="Activate your chosen mode">
+    Click the **switch** button next to the mode(s) you want to enable.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+## Configure business billing
+
+Business billing routes all payments to a central company or organization bank account. You need to create a Stripe profile for the company and add a bank account.
+
+### Create a company Stripe profile
+
+<Steps>
+  <Step title="Navigate to the Billing tab">
+    In **Company → Company account → Billing**, make sure **Transfer to business account** is enabled.
+  </Step>
+  <Step title="Create a Stripe profile">
+    Click **Create a Stripe profile**. You are redirected to the Stripe website.
+  </Step>
+  <Step title="Fill in business details">
+    Enter your organization's information. If you do not have a website, click **Add a product description instead** and enter the medical specialty and "Teleconsultation". Click **Next**.
+  </Step>
+  <Step title="Enter the business representative">
+    Fill in the details of the business representative and click **Next**. Stripe will verify the information.
+  </Step>
+  <Step title="Complete identity verification if requested">
+    Stripe may ask for additional verification. Click **Update**, then complete ID and address verification as prompted.
+  </Step>
+</Steps>
+
+### Add the business bank account
+
+<Steps>
+  <Step title="Return to the Billing tab">
+    Once the Stripe profile is saved, go back to **Company → Company account → Billing**.
+  </Step>
+  <Step title="Add a bank account">
+    Click **Add new bank account**. Enter the account holder name and the international IBAN number. Click **Continue**, then **Save**.
+  </Step>
+</Steps>
+
+## Configure individual billing
+
+Individual billing lets each practitioner receive payments directly in their personal bank account. Each practitioner sets up their own Stripe profile from their **User account**.
+
+### Create an individual Stripe profile
+
+<Steps>
+  <Step title="Open your profile">
+    Click your profile thumbnail in the top right of the portal, then click **My account**.
+  </Step>
+  <Step title="Open the Billing tab">
+    Click the **Billing** tab. Under **Transfer to an individual account**, click **Create a Stripe profile**.
+  </Step>
+  <Step title="Fill in personal information">
+    Enter your personal details on the Stripe page and click **Next**.
+  </Step>
+  <Step title="Fill in business details">
+    Choose your business industry. If you have no website, click **Add a product description instead** and enter your medical specialty and "Teleconsultation". Click **Next**.
+  </Step>
+  <Step title="Complete identity verification if requested">
+    Stripe may request additional verification. Click **Update** and complete the ID and address verification steps.
+  </Step>
+</Steps>
+
+### Add a personal bank account
+
+<Steps>
+  <Step title="Return to the Billing tab in your account">
+    Go to **My account → Billing**.
+  </Step>
+  <Step title="Add a bank account">
+    Click **Add a new bank account**. Enter the holder name and IBAN. Click **Continue**.
+  </Step>
+  <Step title="Set pre-defined billing amounts">
+    Enter **Pre-defined amounts** that will appear as quick-select options when you bill a patient. The minimum charge is €1. Click **Save**.
+  </Step>
+</Steps>
+
+## Configure business and individual billing (combined mode)
+
+If your practitioners work both for the organization and independently, enable both billing modes in **Company → Company account → Billing**. Each practitioner must also configure their individual Stripe profile (see above).
+
+When billing a patient, the practitioner selects in the drop-down menu whether payment goes to the **business account** or their **individual account**.
+
+## Bill a patient during a session
+
+Once billing is configured, practitioners can charge patients directly from within a live teleconsultation.
+
+<Steps>
+  <Step title="Open the Participants tab">
+    During the session, click the **Participants** tab on the right side of the screen.
+  </Step>
+  <Step title="Click Bill">
+    Click **€ Bill** next to the patient's name.
+  </Step>
+  <Step title="Set the amount">
+    Choose a pre-defined amount or enter a custom value. The minimum charge is €1.
+  </Step>
+  <Step title="Select the receiving account">
+    In the drop-down, select **Business account** or **Individual account** depending on which Stripe profile should receive the payment.
+  </Step>
+  <Step title="Send the payment request">
+    Click **Send**. The patient receives a secure payment link by message. When they leave the session, a **Pay now** prompt appears automatically on their screen.
+  </Step>
+</Steps>
+
+<Tip>
+  Pre-defined amounts set during Stripe profile configuration appear as quick-select buttons during billing, saving time during consultations.
+</Tip>
+
+<Warning>
+  Billing requires a completed and verified Stripe profile. Practitioners who have not completed Stripe onboarding will not see the individual account option in the receiving account drop-down.
+</Warning>

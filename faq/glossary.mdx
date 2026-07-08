@@ -1,0 +1,51 @@
+---
+title: "Apizee Glossary: Key Terms and Definitions"
+sidebarTitle: "Glossary"
+description: "A reference glossary of key Apizee terms and definitions: Agent, Guest, Ticket, Session, Service, Webhook, Tenant, Organizer, and more."
+---
+
+This glossary defines the key terms you'll encounter throughout the Apizee platform and documentation. Terms are listed alphabetically.
+
+---
+
+| Term | Definition |
+| :--- | :--- |
+| **Agent** | A user who receives and handles video assistance requests from guests or customers. Agents log in to the Apizee portal to manage tickets, send invitations, and conduct sessions. |
+| **ApiRTC** | The underlying real-time communications architecture that powers all Apizee products. ApiRTC uses the WebRTC protocol to enable peer-to-peer audio, video, and data exchange directly in the browser. |
+| **Back-Office** | The IT operator administration interface for managing tenants, global platform configuration, and platform-level settings. Distinct from the per-tenant Apizee portal. |
+| **Common Invitation** | An invitation sent with a customizable form that collects the guest's name, contact details, and service selection before the session starts. Use a Common Invitation when you need more context from the guest upfront. Compare with **Quick Invitation**. |
+| **Conference** | A real-time video session with one or more participants. In the Apizee codebase and documentation, "conference" and "session" are sometimes used interchangeably. |
+| **DIAG / Diag Help Desk** | Apizee's video assistance product for customer support and help desk operations. Agents use Diag to send invitations, conduct one-to-one or multi-participant sessions, capture photos, and annotate in real time. |
+| **DTLS** | Datagram Transport Layer Security. One of two protocols WebRTC uses to encrypt communications. DTLS secures the key exchange between session participants. See also: **SRTP**. |
+| **Embed** | The Apizee product for embedding video sessions into third-party web applications using the Embed SDK and portal. Intended for developers who want to integrate Apizee directly into their own tools or platforms. |
+| **Flow / Workflow** | A configurable sequence of steps that governs how a session is initiated, routed, and concluded in the Embed portal. |
+| **Guest** | A person who joins a video session without an Apizee account, typically via an invitation link sent by SMS or email. Guests do not need to register or install anything. |
+| **Hook0** | The webhook delivery service used by the Apizee Embed product to send real-time event notifications to external endpoints (session start, session end, invitation sent, transcription ready, etc.). |
+| **ICS** | An industry-standard calendar file format (.ics). Apizee attaches ICS files to DiagConf (multi-participant) invitations so guests can add the session directly to their calendar application. |
+| **Interaction** | In the Embed portal, an interaction is the record that links one or more sessions, files, and timeline events together. Since Embed v3.5.x, every session is automatically associated with an interaction record. |
+| **IT Operator** | An administrator with access to the Back-Office who manages tenants and platform configuration across multiple organizations. |
+| **Keycloak** | The identity and access management system used by Apizee Embed (from the May 2026 release) to manage user roles, permissions, and SSO federation. |
+| **Organizer** | The user who creates and manages a multi-participant video session (Meeting or DiagConf). The organizer can admit guests from the waiting room, control the session, and end it for all participants. |
+| **Patient** | In Apizee Telehealth (Apizee Health), the person receiving a teleconsultation. Patients join via an invitation link and do not need to register. |
+| **Portal** | The Apizee web application used by agents, supervisors, and administrators to manage services, tickets, users, and configuration settings for their organization. |
+| **Practitioner** | In Apizee Telehealth, the healthcare professional conducting the teleconsultation. Practitioners create sessions, conduct remote consultations, and can issue prescriptions and bill patients through the portal. |
+| **Quick Invitation** | A one-click invitation sent by email and/or SMS with minimal form fields — designed for fast, low-friction session starts. Compare with **Common Invitation**. |
+| **Requester** | The person initiating an assistance request. The requester is often the guest (customer or field technician) who needs help. |
+| **Service** | A configured queue or line of business to which tickets and invitations are assigned. Services are set up by administrators and determine routing, notification templates, and session behavior. |
+| **Service Account** | A non-personal, technical account used by integrations or automated systems to authenticate with the Apizee API on behalf of a tenant. Service Account tokens must be kept secure and rotated regularly. |
+| **Session** | A single real-time video assistance interaction between participants. A session is associated with one ticket and produces a timeline, snapshots, and optional recording. |
+| **SRTP** | Secure Real-time Transport Protocol. One of two protocols WebRTC uses to encrypt communications. SRTP encrypts all audio and video streams in transit. See also: **DTLS**. |
+| **Supervisor** | A user role with elevated visibility over agent activity. Supervisors can review tickets, monitor session statistics, and manage team availability, but typically do not conduct sessions themselves. |
+| **Tenant** | An isolated Apizee environment for a single organization, managed from the Back-Office. Each tenant has its own users, services, configuration, and data. |
+| **Timeline** | A chronological record of events and actions that occurred during a session (participant joins, photo captured, file shared, session ended, etc.). Accessible from the ticket detail page. |
+| **Ticket** | A record created for each assistance request. A ticket stores the guest's contact information, session history, shared files, photos, timeline, and associated report. Tickets are the primary unit of work for agents. |
+| **Waiting Room** | A holding area where guests wait before being admitted to a session by the agent or organizer. The organizer can send a message to guests in the waiting room and control when they are admitted. |
+| **WebRTC** | Web Real-Time Communication. The browser-native protocol used by Apizee to enable peer-to-peer audio, video, and data exchange without plugins or native app installs. All Apizee products are built on WebRTC. |
+| **Webhook** | An HTTP callback that delivers event data to an external URL in near-real time when a specific event occurs (e.g., `ticket.closed`, `session.end`). Webhooks are configured at the service or tenant level. |
+| **Whiteboard** | A collaborative drawing surface available during a session. Participants can annotate a shared whiteboard, draw on captured photos, or highlight elements in the live video feed. |
+
+---
+
+<Note>
+  Can't find a term? [Contact us](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals) and we'll add it to the glossary.
+</Note>

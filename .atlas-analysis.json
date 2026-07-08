@@ -1,0 +1,206 @@
+{
+  "projectType": "saas",
+  "projectName": "Apizee",
+  "projectDescription": "Apizee is a video engagement platform that lets support agents, healthcare practitioners, and field teams start real-time video sessions with customers and patients — no app download required.",
+  "theme": "luma",
+  "primaryColor": "#0066FF",
+  "lightColor": "#E6F0FF",
+  "darkColor": "#003399",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Video Assistance",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "video-assistance/introduction",
+              "video-assistance/getting-started",
+              "video-assistance/user-roles"
+            ]
+          },
+          {
+            "group": "Running Sessions",
+            "pages": [
+              "video-assistance/send-invitation",
+              "video-assistance/session-actions",
+              "video-assistance/record-session",
+              "video-assistance/guest-experience"
+            ]
+          },
+          {
+            "group": "Portal & Follow-up",
+            "pages": [
+              "video-assistance/tickets",
+              "video-assistance/statistics",
+              "video-assistance/pdf-export"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "video-assistance/manage-users",
+              "video-assistance/configure-services",
+              "video-assistance/customize-interface",
+              "video-assistance/notifications"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Meetings & Telehealth",
+        "groups": [
+          {
+            "group": "Meetings",
+            "pages": [
+              "meetings/introduction",
+              "meetings/create-conference",
+              "meetings/session-actions",
+              "meetings/administration"
+            ]
+          },
+          {
+            "group": "Telehealth",
+            "pages": [
+              "telehealth/introduction",
+              "telehealth/create-appointment",
+              "telehealth/session-actions",
+              "telehealth/online-billing",
+              "telehealth/administration"
+            ]
+          },
+          {
+            "group": "Multi-participant",
+            "pages": [
+              "multi-participant/introduction",
+              "multi-participant/running-sessions",
+              "multi-participant/administration"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Embed SDK",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "embed/introduction",
+              "embed/send-invitation",
+              "embed/join-session"
+            ]
+          },
+          {
+            "group": "Session Features",
+            "pages": [
+              "embed/session-actions",
+              "embed/portal-management"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "embed/service-accounts",
+              "embed/webhooks",
+              "embed/sso"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integrations",
+        "groups": [
+          {
+            "group": "Salesforce",
+            "pages": [
+              "integrations/salesforce/overview",
+              "integrations/salesforce/send-invitation",
+              "integrations/salesforce/agentforce",
+              "integrations/salesforce/session-actions",
+              "integrations/salesforce/watch-events"
+            ]
+          },
+          {
+            "group": "Genesys",
+            "pages": [
+              "integrations/genesys/overview",
+              "integrations/genesys/getting-started"
+            ]
+          },
+          {
+            "group": "ServiceNow",
+            "pages": [
+              "integrations/servicenow/overview",
+              "integrations/servicenow/getting-started",
+              "integrations/servicenow/session-history",
+              "integrations/servicenow/metrics-dashboard"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Help & FAQ",
+        "groups": [
+          {
+            "group": "Common Questions",
+            "pages": [
+              "faq/about-apizee",
+              "faq/connectivity",
+              "faq/camera-microphone",
+              "faq/account"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "faq/troubleshooting-visual-engagement",
+              "faq/troubleshooting-embed",
+              "faq/troubleshooting-integrations"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "faq/glossary",
+              "changelog/overview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "One-to-one video assistance with SMS/email invitation — no app download required for guests",
+    "Multi-participant group video sessions with organizer controls",
+    "Scheduled video meetings and telehealth appointments",
+    "Online billing and payment processing for telehealth consultations",
+    "Visual collaboration tools: screen sharing, pointer, photo annotation, drawing on video",
+    "Session recording and PDF export with customizable templates",
+    "Ticket management with timeline, statistics, and satisfaction surveys",
+    "Embed SDK for integrating video sessions into custom web applications",
+    "Webhook subscriptions for real-time session event delivery",
+    "SSO via Microsoft Entra ID / SAML for enterprise authentication",
+    "Salesforce integration: video from Contact, Lead, and Case records; auto-logged as Tasks",
+    "Genesys Cloud integration: video escalation from contact center interactions",
+    "ServiceNow integration: video from incidents with built-in metrics dashboard",
+    "Configurable service accounts, user roles, and notification templates",
+    "Statistics dashboard covering sessions, surveys, and assistance metrics"
+  ],
+  "publicApiSurface": [
+    "Send invitation (quick SMS/email or common template-based)",
+    "Video session actions: mic/camera toggle, screen share, pointer, picture & annotate, file share, record",
+    "Guest flashlight control and camera switching",
+    "Ticket management: create, follow, cancel, export PDF",
+    "Session statistics: sessions, survey, assistance",
+    "Portal: user management, service configuration, interface customization",
+    "Webhook subscriptions: add, edit, delete, enable/disable",
+    "SSO configuration (Microsoft Entra ID / SAML)",
+    "Service Account creation and management",
+    "Workflow customization (Embed SDK)",
+    "Salesforce: send invitation from Contact/Lead/Case; Agentforce video escalation",
+    "Genesys: video session from interaction widget with presence sync",
+    "ServiceNow: start video call from incident; view metrics dashboard",
+    "Online billing configuration (Telehealth): individual, business, combined modes",
+    "Custom actions panel (Meetings): configurable organizer-triggered actions"
+  ]
+}

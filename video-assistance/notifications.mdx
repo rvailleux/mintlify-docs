@@ -1,0 +1,135 @@
+---
+title: "Configure Notifications and Alerts for Video Assistance"
+sidebarTitle: "Notifications"
+description: "Activate ticket notifications, customize email and SMS notification templates with tags and branding, and configure the storage lifespan for session files."
+---
+
+Apizee Video Assistance sends automatic notifications to agents, supervisors, and guests at key points in the ticket lifecycle — when an invitation is sent, when a session is canceled, when a ticket expires, and more. Administrators can activate or deactivate each notification type, customize the email and SMS templates, and configure how long session files are retained.
+
+<Note>
+  Notification configuration is available to **Administrators** only.
+</Note>
+
+## Activate ticket notifications
+
+<Steps>
+  <Step title="Navigate to Company account">
+    In the left-hand menu, click **Company**, then click **Company account**.
+  </Step>
+  <Step title="Open the Notifications tab">
+    Click the **Notifications** tab.
+  </Step>
+  <Step title="Expand Ticket notifications">
+    Click **Ticket notifications** to expand the list.
+  </Step>
+  <Step title="Toggle notifications on or off">
+    Click the **Switch** button next to each notification type to activate or deactivate it.
+  </Step>
+  <Step title="Save">
+    Click **Save** to apply your changes.
+  </Step>
+</Steps>
+
+### Available notification types
+
+| Notification | Trigger | Recipient |
+|---|---|---|
+| **Ticket approved** | An agent changes the ticket status to Approved (Enterprise plan). | Guest |
+| **Ticket assigned** | An agent or admin assigns a ticket to an agent. | Assigned agent |
+| **Assistance reminder invitation** | Scheduled session approaching — agent set a reminder time when creating the ticket. | Agent and guest |
+| **New ticket request** | A user submits an assistance request form (Enterprise plan). | Supervisor |
+| **Ticket assistance started** | The video session starts between agent and guest. | Agent and guest |
+| **Ticket completed** | The session ends (agent/guest clicks Done, or inactivity timer expires). | Guest |
+| **Ticket invitation declined** | The guest declines a scheduled invitation. | Assigned agent |
+| **Ticket invitation expired** | The guest did not click the invitation link within the configured time. | Agent |
+| **Ticket canceled** | An agent cancels the session. | Guest |
+| **Ticket rejected** | A supervisor rejects the assistance request (Enterprise plan). | Guest |
+| **Ticket closed** | The ticket reaches the Closed status. | Guest |
+| **Expired ticket closed** | The ticket closed automatically after the link expired and the agent took no further action. | Agent |
+| **Ticket escalation: declined** | Agent did not re-invite after the guest declined — escalated to supervisor. | Supervisor |
+| **Ticket escalation: completed** | Agent did not close the ticket after it reached Done — escalated to supervisor. | Supervisor |
+| **Ticket escalation: expired** | Agent did not re-invite after ticket expired — escalated to supervisor. | Supervisor |
+
+<Note>
+  For notifications to reach users by email or SMS, each user must have their email address and/or phone number saved in their **Personal information** tab, and the corresponding notification channel must be activated in their account settings.
+</Note>
+
+---
+
+## Customize notification templates
+
+You can create and customize the email and SMS message templates used for each notification type, per service.
+
+<Steps>
+  <Step title="Navigate to your service">
+    In the left-hand menu, click the video assistance service whose notification templates you want to customize.
+  </Step>
+  <Step title="Click the Notification templates tab">
+    Click the **Notification templates** tab.
+  </Step>
+  <Step title="Select the notification type">
+    In the list on the left, choose the notification you want to customize (for example, **Ticket invitation pending**).
+  </Step>
+  <Step title="Add a new template">
+    Click **Add new template**.
+
+    <Tip>
+      We recommend creating a new template and setting it as the default, rather than editing the existing one. This way, you keep the original as a reference.
+    </Tip>
+  </Step>
+  <Step title="Name the template">
+    Enter a **name** and a short **description** for the new template, then click **Create**.
+  </Step>
+  <Step title="Customize the template">
+    Edit the template content:
+
+    - **(a) Channel** — Switch between the **Email** and **SMS** versions of the template. Note that one SMS = 160 characters; exceeding this splits the message into multiple SMS.
+    - **(b) Header image** — Upload a new image to display as the header in the email message.
+    - **(c) Language** — Choose the language for this template.
+    - **(d) Message content** — Write the notification text. Use **Tags** to insert dynamic information:
+
+    | Tag | What it inserts |
+    |---|---|
+    | Ticket ref. | The ticket reference assigned by your organization. |
+    | Ticket ID | The unique ticket number. |
+    | Ticket title | The title given when the ticket was created. |
+    | Ticket description | The description entered when the ticket was created. |
+    | Ticket priority | The priority level assigned by a supervisor. |
+    | Requester details | Contact information from the assistance request form. |
+    | Current date | Today's date. |
+    | Current time | The time at which the notification is triggered. |
+
+    <Warning>
+      Avoid special characters in SMS templates — they increase the character count significantly and may cause messages to be split. Characters such as `|`, `^`, `€`, `{`, `}`, `[`, `]`, and `~` are known to reduce the effective SMS length.
+    </Warning>
+
+    - **(e) Logo** — The rectangular logo from your Graphic theme settings appears in email notifications. Update it under **Customization → Graphic theme**.
+
+    Click **Save** when finished.
+  </Step>
+</Steps>
+
+---
+
+## Configure storage lifespan for session files
+
+All files shared during sessions — recordings, screenshots, shared documents — are stored on the Apizee platform for a configured period before automatic deletion. You can set the retention duration per service.
+
+<Steps>
+  <Step title="Navigate to Company account">
+    In the left-hand menu, click **Company**, then click **Company account**.
+  </Step>
+  <Step title="Open the Settings tab">
+    Click the **Settings** tab.
+  </Step>
+  <Step title="Modify the storage lifespan">
+    Under **Storage lifespan**, find the service for which you want to change the retention period. Click **Modify** next to that service.
+  </Step>
+  <Step title="Enter the number of days">
+    Type the number of days you want files to be retained, then click **Save**.
+  </Step>
+</Steps>
+
+<Warning>
+  Once the storage lifespan expires, files are permanently deleted and cannot be recovered. Ensure agents download any important recordings or reports before the retention period ends.
+</Warning>

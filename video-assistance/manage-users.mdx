@@ -1,0 +1,154 @@
+---
+title: "Manage Users and Agents in Video Assistance"
+sidebarTitle: "Manage Users"
+description: "Create agent and supervisor accounts via email, without email, or from a CSV file, configure roles and notifications, and organize users into groups."
+---
+
+As an administrator, you manage all user accounts on the Apizee portal — creating accounts, assigning roles, setting notification preferences, and organizing users into groups. This page covers all user management tasks.
+
+<Note>
+  User management is available to **Administrators** only. Navigate to **Company → Users** in the left-hand menu to access these settings.
+</Note>
+
+## Create a new user
+
+You can create user accounts in three ways depending on your organization's needs.
+
+### With an email confirmation (recommended)
+
+<Steps>
+  <Step title="Open the Add a user dialog">
+    In the left-hand menu, click **Company**, then click **Users**. Click **Add a user**.
+  </Step>
+  <Step title="Enter the user's email address">
+    Type the new user's email address in the field provided.
+  </Step>
+  <Step title="Save the account">
+    Click **Save**. The account is created and an email is automatically sent to the new user with an account validation link and their login.
+
+    The user follows the link, sets their password, and gains access to the portal.
+  </Step>
+</Steps>
+
+### Without an email confirmation
+
+Use this method when the new user does not have an email address, or when you prefer to distribute credentials manually.
+
+<Steps>
+  <Step title="Open the Add a user dialog">
+    In the left-hand menu, click **Company**, then click **Users**. Click **Add a user**.
+  </Step>
+  <Step title="Set a login and password">
+    Enter a **login** and a **password** for the new user.
+
+    <Warning>
+      Write down and securely store the login and password. You are responsible for communicating these credentials to the new user through a secure channel.
+    </Warning>
+  </Step>
+  <Step title="Save the account">
+    Click **Save**. The account is created. Send the login and password to the new user using your preferred method.
+  </Step>
+</Steps>
+
+### From a CSV file (bulk creation)
+
+Use this method to create multiple user accounts at the same time.
+
+<Steps>
+  <Step title="Prepare the spreadsheet">
+    Open a spreadsheet application (such as Microsoft Excel or Google Sheets) and fill in the columns:
+
+    | Column | Field |
+    |---|---|
+    | A | First name |
+    | B | Last name |
+    | C | Username |
+    | D | Password |
+    | E | Email |
+    | F | Nickname |
+
+    <Note>
+      Do not use spaces in the **Nickname** field. Use underscores or no separator instead — for example, `support_agent` or `supportagent`.
+    </Note>
+  </Step>
+  <Step title="Save as CSV">
+    Save the spreadsheet in **.csv** format.
+  </Step>
+  <Step title="Import the CSV file on the portal">
+    On the Apizee portal, in the **Add a user** section, click **Choose** and select the CSV file you saved. Set the **delimiter** to **Semicolon (;)**, then click **Import**.
+
+    All accounts in the file are created at once.
+  </Step>
+</Steps>
+
+---
+
+## Configure agent roles and notifications
+
+After creating a user account, assign the correct role and set up notification preferences.
+
+<Steps>
+  <Step title="Open the user list">
+    In the left-hand menu, click **Company**, then click **Users**.
+  </Step>
+  <Step title="Assign a role">
+    Find the user in the list and click the **Switch** button next to the role you want to assign — **Agent**, **Supervisor**, or **Administrator**.
+  </Step>
+  <Step title="Open the user account">
+    Click the **edit** (pencil) button to access the user account, then click the **Notifications** tab.
+  </Step>
+  <Step title="Activate notification channels">
+    Click the **Switch** button to activate notifications by **email** and/or **SMS** for this user.
+
+    Click **Save**.
+
+    <Note>
+      The user must have their email address and/or phone number filled in under the **Personal information** tab for notifications to be delivered.
+    </Note>
+  </Step>
+</Steps>
+
+---
+
+## Set agent availability priority
+
+If your service uses the **Agents availability according to priority order** call distribution mode, you can set the priority level for each agent per service.
+
+<Steps>
+  <Step title="Open the service">
+    In the left-hand menu, click the video assistance service you want to configure.
+  </Step>
+  <Step title="Click the Agents tab">
+    Click the **Agents** tab within the service settings.
+  </Step>
+  <Step title="Drag and drop agents to priority levels">
+    On the left side, drag each agent's name to the right and drop it under the priority level you want — **High**, **Medium**, **Normal**, or **Low**.
+
+    The configuration saves automatically. When a ticket arrives, the call is routed first to high-priority agents, then to lower priorities if they are unavailable.
+  </Step>
+</Steps>
+
+---
+
+## Create user groups
+
+Groups let you organize users by skill, role, or any other characteristic. Groups appear as filters in the directory and can be used to assign tickets to teams.
+
+<Steps>
+  <Step title="Navigate to User groups">
+    In the left-hand menu, click **Company**, then click **User groups**.
+  </Step>
+  <Step title="Add a new group">
+    Click **Add a group**. Enter a **name** and a short **description** for the group, then click **Save**.
+  </Step>
+  <Step title="Add users to the group">
+    Click **Add users**. Select the users who will be part of this group and click **Save**.
+  </Step>
+  <Step title="Assign roles within the group">
+    In the drop-down menu next to each user, select their **role** within the group.
+  </Step>
+</Steps>
+
+<Tip>
+  Each user belongs to at least one group — the default group. Users can belong to multiple groups simultaneously.
+</Tip>

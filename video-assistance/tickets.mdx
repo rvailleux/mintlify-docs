@@ -1,0 +1,129 @@
+---
+title: "Manage Video Assistance Tickets on the Portal"
+sidebarTitle: "Tickets"
+description: "Create and follow video assistance tickets, understand statuses and the session timeline, cancel sessions, and re-send invitations from the Apizee portal."
+---
+
+Every video assistance session is tracked through a **ticket** on the Apizee portal. A ticket stores all the information related to a session — the guest's contact details, the call history, shared files, the timeline of events, and the current status. This page explains how to create, follow, and manage tickets throughout the lifecycle of a session.
+
+## Creating a ticket
+
+To create a new ticket and send an invitation to a guest, see [Send a Video Assistance Invitation](/video-assistance/send-invitation). The common invitation method creates a fully detailed ticket with request type, notes, and assignment.
+
+## Following a ticket
+
+<Steps>
+  <Step title="Open your service">
+    In the left-hand menu, click the video assistance service you want.
+  </Step>
+  <Step title="Find and open the ticket">
+    In the ticket list, find the session you want to review and click the **edit** (pencil) button.
+
+    The ticket page opens and displays the following sections:
+  </Step>
+  <Step title="Review ticket details">
+    The ticket page contains:
+
+    | Section | What it shows |
+    |---|---|
+    | **Ticket request** | Guest name, contact info, request type, and notes. Click any field to edit, then click **Save**. |
+    | **When** | Date and time of the assistance. Switch between **Immediate** and **Scheduled** if the scheduling option is active. |
+    | **Assignment** | The agent assigned to the ticket and any attached report. Use the **Assign to** drop-down to reassign the ticket. |
+    | **Shared files** | All files from the session: whiteboard pictures, files sent by the guest, agent-taken screenshots, and any exported PDF. |
+    | **Calls during the ticket** | Call details: start/end times, duration, caller, called party, call status, and how the call ended. |
+    | **Link to information page** | A URL to the public information page showing all pictures, videos, and messages from the session. |
+    | **Guest environment** | The guest's device type, operating system, and web browser. |
+    | **Timeline** | A real-time log of all events during the session. |
+  </Step>
+</Steps>
+
+## Understanding the Timeline
+
+The **Timeline** gives you a complete, real-time log of every event in the session — from the moment the ticket was created to the moment it closed. Use it to understand where the guest is in the joining process or to reconstruct what happened during the assistance.
+
+Key timeline events include:
+
+| Event | What it means |
+|---|---|
+| Session created | An agent or supervisor created the ticket. |
+| Invitation sent | The invitation was sent to the guest. |
+| Invitation link clicked | The guest clicked the link in the invitation message. |
+| Legal terms agreed | The guest accepted the consent terms. |
+| Contact an agent clicked | The guest clicked the button to call the agent. |
+| Camera and microphone allowed / denied | The guest allowed or blocked browser access. |
+| Session started | The agent answered the call. |
+| Picture taken by agent | The agent captured a screenshot during the session. |
+| Picture sent by guest | The guest shared a file. |
+| Geolocation accepted / declined | The guest allowed or blocked location sharing. |
+| Guest left the session | The guest hung up. |
+| Agent left the session | The agent hung up. |
+| Agent completed the assistance | The agent clicked **Complete session**. |
+| Guest responded to the survey | The guest completed the satisfaction survey after the session. |
+
+<Tip>
+  You can export the timeline data in CSV format from the **Statistics → Assistance dashboard** page. Tick the **Export timeline** checkbox before clicking **Export**.
+</Tip>
+
+## Ticket statuses
+
+Ticket statuses change automatically as the session progresses, or manually when an agent or guest takes an action.
+
+| Status | Meaning |
+|---|---|
+| **New** | The guest filled in an assistance request form and submitted it (Enterprise plan only). |
+| **Open** | A supervisor has reviewed the request and assigned it to an agent (Enterprise plan only). |
+| **Invitation pending** | The invitation has been sent; the guest has not yet responded. |
+| **Invitation accepted** | The guest accepted the invitation (scheduled assistance). |
+| **Declined** | The guest declined the invitation (scheduled assistance). The agent can re-invite. |
+| **Expired** | The guest did not click the invitation link within the configured time limit. |
+| **In progress** | The video assistance session is active. |
+| **Done (Completed)** | The session ended — the agent or guest clicked Done, or the inactivity timer was exceeded. |
+| **Closed** | The ticket is fully closed — the agent clicked Close, or the maximum expiration time passed. |
+| **Canceled** | An agent manually canceled the session before or during the call. |
+| **Rejected** | A supervisor rejected the assistance request (Enterprise plan only). |
+
+## Canceling a session
+
+<Steps>
+  <Step title="Find the ticket">
+    In the left-hand menu, click the service you want. In the ticket list, find the session and click **Cancel**.
+  </Step>
+  <Step title="Choose a notification template">
+    Select the message **template** and **language** to use to notify the guest, then click **Next**.
+  </Step>
+  <Step title="Add a personal message">
+    Optionally add a custom message to accompany the notification, then click **Send**.
+  </Step>
+  <Step title="Confirm the cancellation">
+    A confirmation prompt appears. Click **Cancel session** to confirm.
+
+    The session is canceled and the guest receives a notification.
+  </Step>
+</Steps>
+
+You can also cancel a session from within the ticket page by scrolling down and clicking **Cancel session**.
+
+## Re-sending an invitation
+
+If the guest did not receive the invitation, the link expired, or you need to change the appointment time:
+
+<Steps>
+  <Step title="Open the ticket">
+    In the left-hand menu, click the service you want. Find the ticket and click the **edit** button.
+  </Step>
+  <Step title="Click Edit">
+    Scroll down and click **Edit**.
+  </Step>
+  <Step title="Update date and time (if needed)">
+    Change the date and time of the appointment, if applicable, then click **Next**.
+  </Step>
+  <Step title="Choose a template and send">
+    Select a message **template** and a **language**, then click **Send**.
+
+    The guest receives a new invitation to the same session.
+  </Step>
+</Steps>
+
+<Note>
+  A canceled session cannot be re-invited. Only sessions in **Invitation pending**, **Invitation accepted**, **Declined**, or **Expired** status can receive a new invitation.
+</Note>

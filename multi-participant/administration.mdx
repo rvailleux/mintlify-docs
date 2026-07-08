@@ -1,0 +1,205 @@
+---
+title: "Configure Multi-participant Video Assistance"
+sidebarTitle: "Administration"
+description: "Administrator guide to setting up users, agent roles, services, ticket options, notifications, and portal follow-up for multi-participant sessions."
+---
+
+This guide covers all administrative settings in the Apizee portal for Multi-participant Video Assistance. You must be an **administrator** and logged in to your account to access these settings.
+
+## User management
+
+### Create users
+
+Navigate to **Company → Users** and click **Add a user**. Choose one of three methods:
+
+**With email confirmation**
+1. Enter the user's email address.
+2. Click **Save**.
+
+The user receives a validation link and login by email. They set their own password on first sign-in.
+
+**Without email confirmation**
+1. Enter the user's email address and define a password directly.
+2. Click **Save**.
+
+The user receives credentials immediately — no email confirmation step.
+
+**From a CSV file**
+1. Prepare a spreadsheet with the required user fields and save it as a CSV.
+2. In the **Add a user** window, click **Import CSV file** and upload the file.
+
+All users in the file are created in one operation.
+
+<Tip>
+  For details on user permissions, see the **User roles** page in the portal.
+</Tip>
+
+### Define user roles and activate notifications
+
+User roles control what each person can do in the portal. You can also configure each user to receive ticket notifications by email or SMS.
+
+<Steps>
+  <Step title="Open Users">
+    In the left-hand menu, click **Company**, then **Users**.
+  </Step>
+  <Step title="Set the role">
+    Click the **Switch** button to activate the role you want to assign to the user.
+  </Step>
+  <Step title="Configure notifications">
+    Click the **edit** icon to open the user account, then click the **Notifications** tab. Toggle on **email** and/or **SMS** notifications as needed. Click **Save**.
+
+    <Note>
+      Make sure the user's email address and/or phone number are filled in under **Personal information** to enable notifications.
+    </Note>
+  </Step>
+</Steps>
+
+### Create user groups
+
+Groups let you organize agents by skill, role, or team — useful for routing tickets to the right people.
+
+<Steps>
+  <Step title="Open User groups">
+    In the left-hand menu, click **Company**, then **User groups**.
+  </Step>
+  <Step title="Add a group">
+    Click **Add a group**. Enter a name and a short description, then click **Save**.
+  </Step>
+  <Step title="Add users to the group">
+    Click **Add users**, select the users to include, then click **Save**.
+  </Step>
+  <Step title="Assign roles within the group">
+    In the drop-down menu next to each user, select their role within this group.
+  </Step>
+</Steps>
+
+## Service configuration
+
+### Create a service
+
+<Steps>
+  <Step title="Open Services management">
+    In the left-hand menu, under **Configuration**, click **Services management**.
+  </Step>
+  <Step title="Add a service">
+    Click **Add service** and choose the **Video assistance** service type.
+  </Step>
+  <Step title="Name and configure the service">
+    Enter a name for the service (as it will appear in the portal menu). Choose the type of assistance, then click **Add**.
+  </Step>
+</Steps>
+
+### Configure ticket options
+
+Ticket options let you control which fields appear when creating a session and how ticket lifecycle rules are applied.
+
+<Steps>
+  <Step title="Open the service">
+    In the left-hand menu, click the assistance service you want to configure (look for the ticket icon).
+  </Step>
+  <Step title="Go to Configuration">
+    Click the **Configuration** tab, then under **Assistance options**, click the **Advanced** tab.
+  </Step>
+  <Step title="Enable or disable options">
+    Toggle each option on or off as needed:
+
+    | Option | Description |
+    |---|---|
+    | **Use type field** | Show or hide a **Type** field when creating a ticket (e.g. accident, incident). |
+    | **Use email subject field** | Allow agents to add a short subject line when creating a ticket. |
+    | **Use description field** | Allow agents to describe the assistance reason in a free-text field. |
+    | **Enable schedule** | Allow agents to schedule a future appointment with date, time, and reminder. |
+    | **SMS invitation** | Allow invitations to be sent by SMS. |
+    | **Email invitation** | Allow invitations to be sent by email (enabled by default). |
+    | **Change status to Expired** | If the guest does not click their link within the configured time, the ticket status becomes **Expired**. Agents can still resend the invitation. |
+    | **Change status to Closed after expiration** | Automatically close the ticket if the guest never joins by the end of the expiration window. |
+    | **Max acknowledgment time** | Set an idle time limit after which the supervisor receives a notification if the agent has not sent an invitation or updated the ticket status. |
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+### Activate ticket notifications
+
+Configure whether agents and supervisors receive notifications when a ticket is created, updated, or expires.
+
+1. In the service **Configuration** tab, navigate to **Configure video assistance → Activate ticket notifications**.
+2. Toggle on the notification types you need.
+3. Click **Save**.
+
+### Customize notification templates
+
+Control the content of invitation emails and SMS messages sent to guests.
+
+<Steps>
+  <Step title="Open Notification templates">
+    Click your service, then click the **Notification templates** tab.
+  </Step>
+  <Step title="Add a new template">
+    Click **Add new template**, enter a name and description, then click **Create**.
+  </Step>
+  <Step title="Customize">
+    Edit the email and SMS versions separately. Insert **Tags** for session-specific data (agent name, join link, date, etc.). Set the header image and language. Click **Save**.
+  </Step>
+</Steps>
+
+### Configure the consent
+
+Require guests to agree to terms before joining the session.
+
+1. In the service **Configuration** tab, go to **Configure video assistance → Configure the consent**.
+2. Enable consent and customize the consent text.
+3. Click **Save**.
+
+### Activate the satisfaction survey
+
+Collect feedback from guests after each session.
+
+1. In the service configuration, go to **Configure video assistance → Activate satisfaction survey**.
+2. Toggle the survey on and add your questions.
+3. Click **Save**.
+
+Survey results appear in **Statistics → Survey** in the portal.
+
+### Configure the PDF export template
+
+Customize the format of the session PDF report that agents can export and share.
+
+1. In the service **Configuration** tab, go to **Configure video assistance → Configure PDF export template**.
+2. Customize the template fields and layout.
+3. Click **Save**.
+
+## Interface customization
+
+### Customize the portal interface
+
+1. In the left-hand menu, click **Company → Company account**, then navigate to the **Theme** section.
+2. Upload a **square logo** (for the portal and sessions) and a **rectangular logo** (for notification emails).
+3. Set brand colors and optionally upload a custom background.
+4. Click **Save**.
+
+Use **Customize texts on the interface** to rename buttons, labels, and page titles to match your organization's terminology.
+
+## File storage lifespan
+
+Set how long files shared during sessions are kept in the portal.
+
+1. Click the service you want to configure, then the **Configuration** tab.
+2. In the **Files** section, set the **storage lifespan** in days.
+3. Click **Save**.
+
+<Warning>
+  Files are permanently deleted after the configured lifespan. Make sure agents and guests download any important session materials before this date.
+</Warning>
+
+## Portal follow-up
+
+From the ticket list view, agents and supervisors can track every session. Click the **edit** icon on any ticket to open the full ticket page, which includes:
+
+- **Ticket request details** — editable fields for type, subject, notes, and assignment.
+- **Session timeline** — a real-time log of all session events.
+- **Shared files** — all files exchanged during the session, with geolocation and timestamp data.
+- **Call details** — duration, start/end times, caller/agent, and call status.
+- **Guest link** — the join URL, which can be copied and resent.
+- **Actions** — resend invitation, export to PDF, send PDF by email, attach a report, change ticket status.

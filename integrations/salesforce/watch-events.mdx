@@ -1,0 +1,48 @@
+---
+title: "Track Guest Activity and Events in Salesforce"
+sidebarTitle: "Watch Events"
+description: "Use the Apizee Events panel in Salesforce to monitor SMS delivery, guest consent, camera access, and session milestones in real time."
+---
+
+The Apizee widget in Salesforce includes an **Events** panel that gives you a real-time view of every step your guest takes on their way into — and through — a video session. Use it to understand whether the SMS was delivered, whether the guest has clicked the link, and where they are in the join flow.
+
+## Open the Events panel
+
+<Steps>
+  <Step title="Locate the Apizee section">
+    On the Contact, Lead, or Case record, scroll to the **Apizee** section in the page layout.
+  </Step>
+  <Step title="Click the Events button">
+    In the upper area of the Apizee section, click the **Events** button (the clock/timeline icon).
+  </Step>
+  <Step title="Review the event list">
+    The panel displays a timestamped list of every event logged for the current session.
+  </Step>
+</Steps>
+
+## Event reference table
+
+The table below describes every event you may see in the Events panel and what each one means.
+
+| Event | Meaning |
+|---|---|
+| **Sms envoyé** | The invitation text message was sent successfully to the guest's mobile number. |
+| **Sms send failure** | The text message could not be delivered. Check that the phone number is correct and try again. |
+| **a rejoint la conversation** | The guest tapped the link in the SMS and opened the Apizee guest app in their browser. |
+| **opt-in accepted** | The guest read and agreed to the legal terms and consent notice. |
+| **camera stream grabbed** | The guest granted their browser permission to access the camera. The video stream is now active on their device. |
+| **enter room** | The guest clicked **Join session** and the video assistance session has started. |
+| **snapshot from** | You (the agent) captured a picture of the guest's video feed. The snapshot was sent to your Apizee portal. |
+| **est parti** | The guest ended the session and left the video room. |
+
+<Tip>
+  Use the Events panel to diagnose a stuck guest. For example, if you see **Sms envoyé** but not **a rejoint la conversation** after a few minutes, ask the guest to check their SMS inbox or resend the invitation.
+</Tip>
+
+<Warning>
+  If the event list shows **Sms send failure**, verify the guest's mobile phone number before resending. Landline numbers and some international formats are not supported for SMS delivery.
+</Warning>
+
+## How events are recorded
+
+Each event is appended automatically as the guest progresses through their journey — you do not need to refresh the page. The Events panel updates in real time so you can guide the guest at each step without switching between tabs or windows.

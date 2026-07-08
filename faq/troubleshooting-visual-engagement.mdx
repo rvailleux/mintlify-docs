@@ -1,0 +1,179 @@
+---
+title: "Troubleshoot Apizee Video Assistance and Meetings"
+sidebarTitle: "Video Troubleshooting"
+description: "Fix common issues with Apizee Video Assistance, Multi-participant, Meetings, and Telehealth: connection, camera, mic, recording, and billing."
+---
+
+Use this guide to resolve the most common issues across Apizee Video Assistance, Multi-participant sessions, Meetings, and Telehealth. Each section describes the symptoms, likely causes, and steps to fix the problem.
+
+---
+
+<AccordionGroup>
+
+<Accordion title="Can't join a session">
+**Symptoms:** Clicking the invitation link doesn't open a session, or the join button doesn't respond.
+
+**Check these first:**
+
+- You are using a **compatible browser**: Chrome, Firefox, Opera, or Edge on desktop; Safari on iOS 14+ on iPhone/iPad.
+- You **clicked the link** in the invitation email or SMS — do not type the URL manually.
+- Your **portal status is set to Available** (agents only). If your status is **Busy** or **Unavailable**, change it:
+  1. Click your profile thumbnail in the top right.
+  2. Select **Available** from the status drop-down.
+  3. Refresh the page and try again.
+- You have **allowed the browser** to access your camera and microphone when prompted.
+
+<Note>
+  Still unable to join? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Note>
+</Accordion>
+
+<Accordion title="Invitation not received by the guest">
+**Symptoms:** The guest says they didn't receive the SMS or email invitation.
+
+**Check these first:**
+
+- Verify the **phone number or email address** entered on the ticket is correct (no typos, correct country code for SMS).
+- Ask the guest to check their **spam or junk folder** for email invitations.
+- For SMS: confirm the **SMS prefix** is correctly configured for the service. An incorrect or missing prefix will cause the SMS to be undeliverable.
+- Check whether your plan's **SMS quota** has been reached — invitations that exceed the SMS allowance are blocked.
+- You can **resend the invitation** from the ticket page in the portal without creating a new ticket.
+
+<Tip>
+  You can send a new invitation for the same session from the ticket's detail page in the portal.
+</Tip>
+</Accordion>
+
+<Accordion title="Camera not working — people can't see me">
+**Symptoms:** Your video is black or not visible to other participants.
+
+**Check these first:**
+
+- The **camera button** in the session toolbar is enabled (not crossed out).
+- You clicked **Allow** when the browser asked for camera permission.
+- The **correct camera** is selected in the session settings:
+  1. Open **Settings** in the session toolbar.
+  2. Under **Video**, select the camera you want to use.
+  3. Click **Apply**.
+- The camera is **not in use by another application** (Teams, Zoom, Citrix, etc.) — close those apps first.
+- On mobile: you are **not accidentally using the rear camera** when the front camera is expected.
+- Your **operating system settings** allow the browser to access the camera. On Windows, go to **Settings → Privacy → Camera** and ensure browser access is on. On macOS, go to **System Preferences → Privacy & Security → Camera**.
+
+<Note>
+  For full OS-level permission steps, see [Fix Camera and Microphone Issues](/faq/camera-microphone).
+</Note>
+</Accordion>
+
+<Accordion title="Microphone not working — people can't hear me">
+**Symptoms:** Other participants can't hear you, or your audio is silent.
+
+**Check these first:**
+
+- The **microphone button** is enabled in the session toolbar.
+- You **allowed the browser** to access your microphone when prompted.
+- The **correct audio input** is selected in **Settings → Audio**.
+- Your **physical microphone is not muted** via a hardware button.
+- On mobile, you granted **microphone permission** in your device settings.
+- Select **Default – Speakers** as your output device in **Settings → Audio** and click **Apply**.
+- **Reload the page** and try again.
+</Accordion>
+
+<Accordion title="Browser permission denied — can't access camera or microphone">
+**Symptoms:** The browser shows a "permission denied" error, or the camera/microphone prompt never appears.
+
+If you previously denied the permission, your browser won't ask again automatically. You need to reset it:
+
+<Steps>
+  <Step title="Click the padlock in the address bar">
+    Find the padlock or info icon at the start of your browser's address bar and click it.
+  </Step>
+  <Step title="Reset permissions">
+    Find **Camera** and **Microphone** in the permissions list and change both to **Allow**.
+  </Step>
+  <Step title="Reload the page">
+    Refresh the session page. The browser will now request permission again.
+  </Step>
+  <Step title="Click Allow">
+    When the permission prompt appears, click **Allow**.
+  </Step>
+</Steps>
+
+<Warning>
+  On iOS, only Safari can access the camera and microphone. If you're using Chrome or Firefox on an iPhone/iPad, switch to Safari.
+</Warning>
+</Accordion>
+
+<Accordion title="Video or audio keeps cutting out">
+**Symptoms:** The session drops in and out, freezes, or has choppy audio/video.
+
+**Most likely causes:**
+
+- Unstable internet connection — minimum 300 kb/s required, 4G/LTE recommended.
+- Too many applications or browser tabs using bandwidth simultaneously.
+- The session timed out — rejoin using the same invitation link.
+
+**To fix:**
+
+1. Click the **network quality icon** in the call bar.
+2. If connection quality is poor:
+   - On **mobile**: switch to Wi-Fi if possible.
+   - On **desktop**: connect to your router with an Ethernet cable.
+3. If the connection is still poor, **turn off your camera** and continue the session with audio only to reduce bandwidth usage.
+</Accordion>
+
+<Accordion title="Recording issues">
+**Symptoms:** Recording won't start, stops unexpectedly, or the recording file is missing.
+
+**Check these first:**
+
+- **Recording permissions** are enabled for your role in the portal service configuration.
+- You are using a **supported browser** for recording (Chrome or Edge recommended).
+- **Storage quota** has not been reached — check your quota in the portal under **Administration → Storage**. You will receive email alerts at 80% and 100% of your quota.
+- If a recording stopped mid-session when an agent left and rejoined, note that this was a known issue fixed in **Cloud 7.3.16** — upgrade if you are on an older version.
+
+<Note>
+  Recordings are stored according to your plan's data retention policy. By default, media files (recordings and snapshots) are retained for **18 months**.
+</Note>
+</Accordion>
+
+<Accordion title="Telehealth — billing and payment issues">
+**Symptoms:** Patient payment not received, unable to bill a consultation, or Stripe integration errors.
+
+**Check these first:**
+
+- **Online billing is enabled** in **Administration → Billing** in the portal.
+- The **patient's email address** is correctly entered on the ticket (payment receipt goes to this address).
+- Your **Stripe account is connected and active** in the portal's billing settings.
+- The **card brand selector** is shown on the post-session payment form — this is required by EU payment regulations (fixed in Cloud 7.1.10).
+
+<Note>
+  If Stripe payments are failing or you need to reissue an invoice, contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals) directly.
+</Note>
+</Accordion>
+
+<Accordion title="No sound notifications when a guest joins">
+**Symptoms:** You're logged into the portal but don't hear a sound when a guest arrives.
+
+<Steps>
+  <Step title="Check browser tab permissions">
+    Click the **padlock icon** in the address bar. Set **Notifications** and **Sound** to **Allow**.
+  </Step>
+  <Step title="Check system volume">
+    Make sure your computer's volume is not muted and the browser isn't muted in your OS sound mixer.
+  </Step>
+  <Step title="Check that the tab is not muted">
+    Right-click the browser tab and select **Unmute tab** if it's muted.
+  </Step>
+  <Step title="Check portal notification settings">
+    In your Apizee portal account settings, verify that notification sounds are enabled for your profile.
+  </Step>
+</Steps>
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+<Note>
+  Can't find a solution here? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals) with a description of the issue and which product you're using.
+</Note>

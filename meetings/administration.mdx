@@ -1,0 +1,198 @@
+---
+title: "Configure and Administer Apizee Meetings"
+sidebarTitle: "Administration"
+description: "Administrator guide for managing users, services, moderation, notifications, consent, surveys, and custom actions in Apizee Meetings."
+---
+
+This guide covers the full set of administrative tasks available in the Apizee portal for the Meetings product. You must be an **administrator** and logged in to your account to access these settings.
+
+## Create users
+
+Apizee Meetings supports three ways to create a user account. Navigate to **Company → Users** and click **Add a user** to get started.
+
+### With email confirmation
+
+1. Enter the user's email address.
+2. Click **Save**.
+
+The new user receives an email with a validation link and their login. They set their own password on first login.
+
+### Without email confirmation
+
+1. Enter the user's email address and set a password directly.
+2. Click **Save**.
+
+The user receives their login credentials and can sign in immediately — no email confirmation required.
+
+### From a CSV file
+
+1. Prepare a spreadsheet with the required user fields.
+2. Save it as a CSV file.
+3. In the **Add a user** window, click **Import CSV file** and upload your file.
+
+All users in the file are created in a single operation.
+
+<Tip>
+  For more information about user permissions, see the **User roles** page in the portal.
+</Tip>
+
+## Create a service
+
+Services define the distinct conference entry points visible in your portal menu.
+
+<Steps>
+  <Step title="Open Services management">
+    In the left-hand menu, under **Configuration**, click **Services management**.
+  </Step>
+  <Step title="Add a service">
+    Click **Add service** and choose **Meeting** as the service type.
+  </Step>
+  <Step title="Name the service">
+    Enter a name for the service — this is how it will appear in the portal menu.
+  </Step>
+  <Step title="Confirm">
+    Click **Add**. The new service appears in the left-hand menu immediately.
+  </Step>
+</Steps>
+
+## Configure moderation and waiting room
+
+<Steps>
+  <Step title="Open the service configuration">
+    In the left-hand menu, click the service you want to configure, then click the **Configuration** tab.
+  </Step>
+  <Step title="Set joining options">
+    Under **Joining a session**, enable the options you need:
+
+    | Option | Effect |
+    |---|---|
+    | **Enter with a user account** | Users with an Apizee account log in with their credentials. |
+    | **Enter as a guest** | Guests join with a pseudonym or their real name — no account needed. |
+    | **Individual appointment** | Limits sessions to two participants. Other guests queue in the waiting room. Automatically activates participant moderation. |
+    | **Access with a security code** | Guests must enter a code received by message before joining. |
+    | **Moderate participant admission** | Organizer manually admits or declines each participant from the waiting room. |
+    | **Peripherals selection on join** | Participants choose whether to enter with camera and microphone on or off. |
+    | **Music on hold** | Enable or disable background music in the waiting room. |
+    | **Join by phone** | Allow guests to dial in via phone number. |
+    | **Join by QR code** | Allow guests to scan a QR code to join. |
+  </Step>
+  <Step title="Save">
+    Click **Save** to apply your changes.
+  </Step>
+</Steps>
+
+## Customize notification templates
+
+Notification templates control the content of invitation emails and SMS messages sent to participants.
+
+<Steps>
+  <Step title="Open the Notification templates tab">
+    Click the service you want to configure, then click the **Notification templates** tab.
+  </Step>
+  <Step title="Add a new template">
+    Click **Add new template**, enter a name and short description, then click **Create**.
+  </Step>
+  <Step title="Customize the template">
+    Edit the email and SMS versions separately. Use **Tags** to insert session-specific information (organizer name, date, join link, etc.). Customize the header image, language, and layout. Click **Save**.
+  </Step>
+</Steps>
+
+<Note>
+  We recommend adding a new template rather than editing the default one, so you always have the original as a reference.
+</Note>
+
+## Configure consent settings
+
+Consent settings let you require participants to agree to data processing terms before joining a session.
+
+1. Click the service you want to configure, then click the **Configuration** tab.
+2. Locate the **Consent** section and enable the consent requirement.
+3. Customize the consent text if needed.
+4. Click **Save**.
+
+Participants will see the consent form before they can enter any session on this service.
+
+## Activate the satisfaction survey
+
+A post-session survey lets you collect participant feedback automatically.
+
+<Steps>
+  <Step title="Open survey configuration">
+    In the service **Configuration** tab, go to **Services management**, click **Edit** next to the service, then navigate to the survey section.
+  </Step>
+  <Step title="Enable and configure the survey">
+    Toggle the survey on. Add your questions and choose the question types (rating, open text, etc.).
+  </Step>
+  <Step title="Save">
+    Click **Save**. The survey will appear to participants at the end of each session.
+  </Step>
+</Steps>
+
+Survey results are visible in **Statistics → Survey** in the portal.
+
+## Customize the interface
+
+<Steps>
+  <Step title="Open interface customization">
+    In the left-hand menu, click **Company**, then **Company account**, and navigate to the **Theme** or **Graphic theme** section.
+  </Step>
+  <Step title="Upload logos">
+    Upload a **square logo** (used in the portal and session interface) and a **rectangular logo** (used in notification emails).
+  </Step>
+  <Step title="Set colors and backgrounds">
+    Choose your brand colors and optionally upload a custom background image.
+  </Step>
+  <Step title="Save">
+    Click **Save**. Changes apply across all services in your account.
+  </Step>
+</Steps>
+
+You can also customize the **text labels** on the interface (button names, labels, page titles) via **Customize texts on the interface**.
+
+## Configure Custom Actions
+
+Custom Actions are a Meetings-exclusive feature that lets you add shortcut buttons to the organizer's in-session panel. Each button opens a URL (such as an e-signature tool, payment portal, or CRM) in a new browser tab without leaving the conference.
+
+<Steps>
+  <Step title="Open the service configuration">
+    In the left-hand menu, click your Meet-type service, then click **Configuration**.
+  </Step>
+  <Step title="Go to Custom Actions">
+    Scroll to the **During the session** section and click **Custom action**, then click **Add**.
+  </Step>
+  <Step title="Fill in the button details">
+    - **Name**: Up to 20 characters (letters, numbers, and accents only; must be unique).
+    - **URL**: A valid `http://` or `https://` link (max. 255 characters; must be unique).
+    - **Logo**: A PNG, JPG, or JPEG file, minimum 32×32 px, maximum 500 KB.
+  </Step>
+  <Step title="Save the button">
+    Click the **green check icon** to save. A preview of the button appears. You can add up to **6 buttons** per service.
+  </Step>
+  <Step title="Verify">
+    Open a conference on this service. As organizer, go to **Actions panel → Organizer** and confirm the button appears.
+  </Step>
+</Steps>
+
+To update or remove a custom action, return to the same **Custom action** configuration panel and click the **edit** or **delete** icon next to the button.
+
+## Configure file storage lifespan
+
+Set how long shared files are retained after a session ends.
+
+1. In the left-hand menu, click the service you want to configure, then click the **Configuration** tab.
+2. Scroll to the **Files** section.
+3. Set the **storage lifespan** in days.
+4. Click **Save**.
+
+<Warning>
+  Files are permanently deleted after the configured lifespan. Make sure participants download any files they need before this period expires.
+</Warning>
+
+## End-of-session settings
+
+Configure what happens after a conference ends:
+
+- **Send an automatic message**: Participants receive a message with a link to the end-of-session summary page.
+- **Display shared files on the end-of-session page**: Participants can download files they missed during the session.
+- **Protect end-of-session page with a security code**: Add an extra verification step for security.
+- **Allow re-sharing files from the portal**: The organizer can send a new download link to participants from the conference history page.

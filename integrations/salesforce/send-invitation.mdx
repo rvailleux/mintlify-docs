@@ -1,0 +1,55 @@
+---
+title: "Send a Video Invitation from a Salesforce Record"
+sidebarTitle: "Send Invitation"
+description: "Start a video call from any Contact, Lead, or Case record in Salesforce and deliver a secure SMS join link directly to your customer."
+---
+
+You can send a video invitation directly from a Contact record or a Case record in Salesforce. In both flows, the Apizee widget appears on the record page, the guest's phone number is pre-filled when available, and the invitation is delivered by SMS as a secure link the guest taps to join.
+
+<Note>
+  The invitation is always delivered by text message (SMS). Make sure you have a valid mobile phone number for the guest before sending.
+</Note>
+
+## Send from the Contacts tab
+
+<Steps>
+  <Step title="Open the Contact record">
+    In the Contacts list, click the name of the contact you want to call.
+  </Step>
+  <Step title="Fill in the mobile phone number">
+    In the **Apizee** widget on the record page, enter the contact's mobile phone number.
+
+    <Tip>
+      If the contact already has a mobile number saved in their record, the phone number field is pre-filled automatically — you can proceed straight to the next step.
+    </Tip>
+  </Step>
+  <Step title="Send the invitation">
+    Click **Invite**.
+
+    The guest receives a text message with a secure link to join the video session.
+  </Step>
+</Steps>
+
+## Send from the Cases tab
+
+<Steps>
+  <Step title="Open the Case record">
+    In the Cases list, click the Case number you want to work on.
+  </Step>
+  <Step title="Fill in the mobile phone number">
+    In the **Apizee** widget on the case page, enter the contact's mobile phone number.
+
+    <Tip>
+      If the contact associated with the case already has a mobile number on file, the phone number field is pre-filled automatically.
+    </Tip>
+  </Step>
+  <Step title="Send the invitation">
+    Click **Invite**.
+
+    The guest receives a text message with a secure link to join the video session.
+  </Step>
+</Steps>
+
+## What happens next
+
+Once you click **Invite**, Salesforce logs the session activity and you can monitor the guest's progress in real time using the [Events panel](/integrations/salesforce/watch-events). When the guest taps the link, accepts the legal terms, and grants camera and microphone access, the video call begins automatically.

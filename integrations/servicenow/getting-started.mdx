@@ -1,0 +1,133 @@
+---
+title: "Get Started with Apizee for ServiceNow"
+sidebarTitle: "Get Started"
+description: "Install the Apizee connector, run your first video session from an incident or case, and resolve common setup issues with the built-in FAQ."
+---
+
+The Apizee connector is an add-on for ServiceNow that lets support agents start live video sessions from incident and case records. Use it to provide visual assistance when voice, email, or chat is not enough to resolve a customer's issue.
+
+<Note>
+  **Target users:** Support agents using ServiceNow CSM or ITSM.
+  **Main benefit:** Visual engagement resolves issues faster, reduces escalation, and creates a traceable record of each interaction.
+</Note>
+
+## Prerequisites
+
+Before you begin, confirm the following:
+
+- The Apizee Visual Support app is installed and activated on your ServiceNow instance by an administrator.
+- Your ServiceNow account is authorized to use the Apizee integration.
+- Your internet connection is stable.
+- Your browser has camera and microphone access enabled.
+
+## Quick start — Modern UI (CSM / ITSM Workspace)
+
+<Steps>
+  <Step title="Log in to ServiceNow">
+    Enter your credentials and open the ServiceNow platform.
+  </Step>
+  <Step title="Verify the Apizee connector is available">
+    Search for **Apizee** in the navigation panel on the left side of the screen.
+
+    If Apizee does not appear in the results, contact your administrator to confirm the app is installed and that your account has the correct permissions.
+
+    <Tip>
+      Check that the Apizee icon is visible in the sidebar before proceeding.
+    </Tip>
+  </Step>
+  <Step title="Open the incident or case record">
+    Navigate to the incident or case you are working on and open its detail page.
+
+    Click **Start Video Call**.
+
+    <Note>
+      The phone number field in the Apizee widget is pre-filled with the contact's mobile phone number from the current case or incident. To send the invitation to a different number, update the phone number in the side panel before proceeding, or update it later in the Apizee platform.
+    </Note>
+  </Step>
+  <Step title="Log in to Apizee">
+    If you are not already signed in to the Apizee solution, a login prompt appears.
+
+    Enter your Apizee username and password, then click **Sign-In**.
+
+    <Note>
+      SSO authentication is supported. If your organization uses SSO, use that option to sign in.
+    </Note>
+  </Step>
+  <Step title="Send the invitation">
+    Click **Send Invitation** to send an SMS join link to the customer.
+  </Step>
+  <Step title="Allow camera and microphone access">
+    Accept the browser prompt to allow access to your camera and microphone.
+
+    <Tip>
+      If no prompt appears, go to your browser's site permissions settings and make sure the Apizee domain is allowed to access your camera and microphone.
+    </Tip>
+  </Step>
+  <Step title="Wait for the customer to join">
+    You are automatically redirected to the Apizee ticket detail page.
+
+    When the customer taps the link in the SMS, accepts the legal terms, and grants camera access on their device, a call signal notifies you that they are ready.
+
+    The video call begins.
+  </Step>
+  <Step title="Assist the customer">
+    Use Apizee's full set of visual engagement tools during the session — screen share, pointer annotation, snapshot capture, and more — to assist the customer.
+  </Step>
+</Steps>
+
+## Quick start — Classic UI
+
+<Steps>
+  <Step title="Open the incident or case record">
+    Navigate to the incident or case in the Classic UI and open its detail page.
+  </Step>
+  <Step title="Click Start video call">
+    Click the **Start video call** button in the **Action UI** menu bar at the top-right corner of the page.
+
+    <Warning>
+      A pop-up blocker in your browser may prevent ServiceNow from opening a new tab. If no new tab opens, check for a browser notification asking you to allow pop-ups and unblock them.
+    </Warning>
+  </Step>
+  <Step title="Log in to Apizee">
+    If you are not already signed in, enter your Apizee username and password in the new tab and click **Sign-In**.
+
+    <Note>
+      SSO authentication is supported with the Classic UI as well.
+    </Note>
+  </Step>
+  <Step title="Send the invitation">
+    Review the pre-filled phone number from the ServiceNow contact record, then click **Send Invitation** to dispatch the SMS join link.
+
+    <Note>
+      The invitation is sent by SMS. You must have a valid mobile phone number for the customer.
+    </Note>
+  </Step>
+  <Step title="Wait for the customer to join">
+    You are redirected to the Apizee ticket detail page. When the customer taps the SMS link and joins the session, a call signal appears.
+
+    The video call begins.
+  </Step>
+</Steps>
+
+## FAQ and troubleshooting
+
+**Q: What if I do not receive the call signal?**
+
+- Make sure you are logged in to Apizee with an account that has the necessary permissions.
+- Refresh the page and verify your internet connection.
+- If the issue persists, contact your administrator.
+
+**Q: My browser is not prompting for camera or microphone access. What should I do?**
+
+- Open your browser's security settings and confirm that the Apizee site is allowed to access the camera and microphone.
+- Restart your browser and try again.
+
+**Q: What if the audio or video quality is poor?**
+
+- Confirm that you are on a stable, high-bandwidth network.
+- Close background applications that may be consuming bandwidth or CPU.
+- If the problem continues, contact Apizee technical support.
+
+<Tip>
+  For best session quality, close unnecessary background applications before starting a video call, and use a quiet, well-lit environment.
+</Tip>

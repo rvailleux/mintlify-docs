@@ -1,0 +1,165 @@
+---
+title: "Configure Video Assistance Services"
+sidebarTitle: "Services"
+description: "Create services, configure quick invitations, customize ticket options, configure consent settings, and activate satisfaction surveys in Video Assistance."
+---
+
+A **service** in Apizee is the configuration unit that governs how a video assistance flow works — including the ticket fields displayed, invitation methods, call distribution, consent requirements, and post-session surveys. Administrators create and configure services to match their organization's workflows.
+
+<Note>
+  Service configuration is available to **Administrators** only. Navigate to **Configuration → Services management** in the left-hand menu to get started.
+</Note>
+
+## Create a new service
+
+<Steps>
+  <Step title="Navigate to Services management">
+    In the left-hand menu, under **Configuration**, click **Services management**.
+  </Step>
+  <Step title="Add a service">
+    Click **Add service**.
+  </Step>
+  <Step title="Choose the service type">
+    Select **Video assistance** as the service type. This enables the ticket management system for one-to-one video assistance sessions.
+
+    <Note>
+      The service types displayed depend on the Apizee products your organization has purchased.
+    </Note>
+  </Step>
+  <Step title="Name the service">
+    Enter a name for the service. This name appears in the left-hand portal menu for all agents.
+  </Step>
+  <Step title="Choose the assistance type">
+    Select the type of assistance flow that best matches your use case.
+  </Step>
+  <Step title="Click Add">
+    Click **Add**. The new service appears in the left-hand menu.
+  </Step>
+</Steps>
+
+---
+
+## Configure the Quick invitation
+
+The quick invitation lets agents send a session link in one click from the portal's top menu bar. You configure which service the quick invitation is linked to.
+
+<Steps>
+  <Step title="Select the service">
+    In the left-hand menu, click the video assistance service you want to configure.
+  </Step>
+  <Step title="Activate Quick invitation">
+    At the top right of the service page, click the **Quick invitation** switch button to activate it.
+
+    The configuration saves automatically. A clock icon appears next to the service name in the left-hand menu to indicate the quick invitation is active.
+  </Step>
+</Steps>
+
+<Note>
+  You can configure a quick invitation for one video assistance service and one conference service at a time. Video assistance services display a ticket icon; conference services display a conference icon.
+</Note>
+
+---
+
+## Customize ticket options
+
+Ticket options control which fields agents see when creating a ticket and how the session behaves.
+
+<Steps>
+  <Step title="Open the service configuration">
+    In the left-hand menu, click the video assistance service (identified by the ticket icon).
+  </Step>
+  <Step title="Navigate to the Configuration tab">
+    Click the **Configuration** tab.
+  </Step>
+  <Step title="Open Advanced options">
+    Under **Assistance options**, click the **Advanced** tab.
+  </Step>
+  <Step title="Toggle the options you need">
+    Click the switch buttons to activate or deactivate each option. Key options include:
+
+    | Option | Description |
+    |---|---|
+    | **Use contact form** | Display a contact form when creating a ticket, editable after creation. |
+    | **Use type field** | Show a **Type** field to categorize the assistance request. |
+    | **Use email subject field** | Add a short subject line to the ticket. |
+    | **Use description field** | Include a detailed description field for the request. |
+    | **Enable schedule** | Allow agents to book a future appointment with a date, time, and reminder. |
+    | **SMS invitation** | Allow agents to enter a guest phone number for SMS invitations. |
+    | **Email invitation** | Allow agents to enter a guest email address for email invitations (default). |
+    | **Multi call ticket** | Allow the guest to call the agent multiple times within the same ticket. |
+    | **Test network automatically before call** | Automatically test the guest's network quality before the session begins. Results appear in the agent's conversation box only when quality is poor. |
+    | **Join with QR Code** | Allow the guest to join the session by scanning a QR code (useful for smart glasses). Not compatible with **Quickly join the session**. |
+    | **Join without microphone** | Start the session with audio muted for both agent and guest. |
+    | **Agent joins without camera** | The agent joins with their camera off; they can enable it during the session. |
+    | **Quickly join the session** | Skip the **Contact an agent** button — the guest calls the agent directly after accepting the legal terms. |
+    | **Take a picture with the mobile camera** | Allow guests to take pictures using their device camera during the session (mobile and tablet only). |
+    | **Scan the guest video** | Add a scan button in the agent interface to extract text from the guest's video feed. |
+    | **Ask for geolocation** | Request the guest's location when the session starts or when the agent takes a picture. |
+    | **Call distribution mode** | Choose how incoming calls are routed: to the assigned agent only, to all available agents, or by priority order. |
+
+  </Step>
+  <Step title="Save">
+    Click **Save** to apply your changes.
+  </Step>
+</Steps>
+
+---
+
+## Configure consent settings
+
+The consent window is displayed to guests when they open the invitation link, before they can join the session.
+
+<Steps>
+  <Step title="Open the service">
+    In the left-hand menu, click the service for which you want to configure consent.
+  </Step>
+  <Step title="Click the Legal tab">
+    Click the **Legal** tab.
+  </Step>
+  <Step title="Customize or use default documents">
+    If you want to use custom legal documents, click **Customize**. Otherwise, the default Apizee documents are displayed to guests.
+  </Step>
+  <Step title="Configure the consent settings">
+    1. Choose the type of consent from the list on the left.
+    2. Tick **Ask users to consent** to require the guest to see and accept the consent window.
+    3. Enter the **name** of the legal document as it will appear to the guest.
+    4. **Upload** the legal document file that guests can download.
+    5. Enter the **consent sentence** the guest must confirm.
+    6. Click **Save**.
+  </Step>
+</Steps>
+
+<Tip>
+  If you change your mind and want to revert to the default documents, click **Reset** on the Legal tab.
+</Tip>
+
+---
+
+## Activate the satisfaction survey
+
+A satisfaction survey can be displayed to guests automatically at the end of a session.
+
+<Steps>
+  <Step title="Open the service">
+    In the left-hand menu, click the service for which you want to activate the survey.
+  </Step>
+  <Step title="Click the Survey tab">
+    Click the **Survey** tab.
+  </Step>
+  <Step title="Enable the survey">
+    Click the switch to **Display the survey**.
+  </Step>
+  <Step title="Configure the survey">
+    - Choose the **language** of the survey.
+    - Enter a **title** that appears at the top of the survey.
+    - If you want guests to add a comment, tick **Display the feedback field** and write the comment field title.
+    - Click **Save**.
+  </Step>
+  <Step title="Add questions">
+    Click **Add a question** to add survey questions. You can add up to **8 questions**. Click **Save** after each question.
+  </Step>
+</Steps>
+
+<Note>
+  Survey results are visible in **Statistics → Surveys**. See [View Statistics and Reports](/video-assistance/statistics) for details.
+</Note>

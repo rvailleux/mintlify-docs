@@ -1,0 +1,90 @@
+---
+title: "Video Call Actions Available in Salesforce"
+sidebarTitle: "Session Actions"
+description: "A complete reference for all 9 in-session toolbar actions available during an Apizee video call in Salesforce, plus the full guest join flow."
+---
+
+Once a video session is active in Salesforce, both you and your guest have access to a set of toolbar actions designed to make the interaction as productive as possible. This page covers how the guest joins the call and details every action available in the session toolbar.
+
+## How the guest joins
+
+After you click **Invite** from a Contact, Lead, or Case record, the guest receives a text message (SMS) with a secure link. Here is the full guest join flow:
+
+<Steps>
+  <Step title="Tap the link in the SMS">
+    The guest opens the link on their device. The Apizee guest app opens in their mobile browser — no download required.
+  </Step>
+  <Step title="Accept the legal terms">
+    The guest ticks the consent checkboxes and clicks **Continue**.
+  </Step>
+  <Step title="Grant camera and microphone access">
+    The guest allows their browser to use the camera and microphone.
+  </Step>
+  <Step title="Check device settings">
+    The guest reviews their camera and microphone selection on the pre-join screen.
+  </Step>
+  <Step title="Join the session">
+    The guest clicks **Join session**. The live video feed appears for both parties.
+  </Step>
+</Steps>
+
+<Note>
+  As the agent, you are prompted to allow browser access to your own camera and microphone at the point when the guest completes their journey. The session starts automatically once you grant access.
+</Note>
+
+## All session actions
+
+The table below lists every action available in the session toolbar during an Apizee video call in Salesforce.
+
+| Action | Who can use it | What it does |
+|---|---|---|
+| **Change camera** | Agent & guest | Switches between front and rear cameras. The change appears immediately on the video feed. |
+| **Configure video settings** | Agent & guest | Opens a configuration menu to activate/deactivate and select each camera and microphone device. |
+| **Enable / disable microphone** | Agent & guest | Toggles the microphone on or off. Use the mic icon in the toolbar to mute or unmute. |
+| **Enable / disable camera** | Agent & guest | Toggles the camera on or off. Use the camera icon in the toolbar to pause or resume video. |
+| **Leave session** | Agent & guest | Ends the call for that participant. Camera and microphone are released immediately. |
+| **Share pointer** | Agent | Activates a red laser pointer. Hold and drag the cursor to draw over the remote guest's video feed. The guest sees the annotation in real time. |
+| **Share screen** | Agent | Shares your screen or a specific window with the guest. Optionally enable **Share audio** to include sound. Click the button again to stop sharing. |
+| **Transcription** | Agent | Starts or stops live transcription. A text panel at the bottom-left shows each speaker's words in real time. Applies to all participants. |
+| **Take picture** | Agent | Captures a snapshot of the guest's video feed. The picture is sent automatically to your Apizee portal. |
+| **Turn on guest flashlight** | Agent | Remotely toggles the flashlight on the guest's mobile device. Requires the guest to be using the correct (rear) camera. |
+
+<Warning>
+  The **Transcription** button only appears in the toolbar if transcription has been enabled in your interactionTemplate configuration by an administrator. If the button is not visible, contact your admin.
+</Warning>
+
+<Tip>
+  When you start or stop transcription, the change applies to all participants — there is no per-participant toggle.
+</Tip>
+
+## Action details
+
+### Change camera
+Click the change-camera icon in the toolbar to toggle between your front and rear cameras. The switch is instant and visible on your video feed.
+
+### Configure video settings
+Click the settings icon in the toolbar to open the configuration panel. For each device (camera and microphone) you can activate or deactivate it, and select the specific input you want to use. Your video feed updates live so you can confirm the change.
+
+### Enable and disable microphone and camera
+- Click the **camera icon** to disable your camera; click it again to re-enable.
+- Click the **microphone icon** to mute; click it again to unmute.
+
+Both icons are in the main toolbar and your video feed reflects the change immediately.
+
+### Leave session
+Click the leave icon in the toolbar to exit the call. Your camera and microphone are released as soon as you leave.
+
+### Share pointer
+Click the pointer icon to activate a red laser overlay on the remote video feed. Hold the left mouse button and drag to draw a line. The guest sees exactly what you highlight. Click the icon again to deactivate.
+
+### Share screen
+Click the screen-share icon to open your browser's screen-selection dialog. Choose the screen or window you want to share, optionally tick **Share audio** for video sound, then click **Share**. Click the screen-share icon again to stop.
+
+### Transcription
+Click **Transcription** in the callbar to start live transcription. A text panel opens at the bottom-left of the screen and displays each speaker's words in real time. Click the button again to stop. If transcription is configured to start automatically, the panel opens as soon as the call begins.
+
+### Take picture
+Click the camera-plus icon to take a snapshot of the guest's current video frame. The picture is uploaded directly to your Apizee portal for later reference.
+
+### Turn on guest flashlight
+Click the flashlight icon to toggle the flashlight on the guest's mobile device on or off. You can see the effect immediately on the guest's video feed. This feature requires the guest to be using their device's rear camera.

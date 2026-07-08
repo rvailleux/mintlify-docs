@@ -1,0 +1,107 @@
+---
+title: "Get Started with the Apizee Genesys Integration"
+sidebarTitle: "Get Started"
+description: "Install the Apizee connector in Genesys Cloud, run your first video session, and review the session data logged to the conversation record."
+---
+
+The Apizee connector is an add-on for Genesys Cloud that lets support agents start live video sessions directly inside a Genesys interaction. Use it to give customers visual assistance when a voice or chat channel is not enough to resolve their issue.
+
+<Note>
+  **Target users:** Support agents who use Genesys Cloud.
+  **Main benefit:** When phone, email, or chat is not enough, video helps solve problems faster — leading to faster resolution, reduced escalation, and enhanced tracking.
+</Note>
+
+## Prerequisites
+
+Before you begin, confirm the following:
+
+- The Apizee connector is installed in your Genesys Cloud environment.
+- Your Genesys user account is authorized to use the Apizee widget.
+- Your internet connection is stable.
+- Your device has camera and microphone access enabled in the browser.
+
+## Quick start
+
+<Steps>
+  <Step title="Log in to Genesys Cloud">
+    Enter your credentials and access the Genesys Cloud platform as you normally would.
+  </Step>
+  <Step title="Receive an incoming interaction">
+    When an incoming call or interaction is assigned to you, the **Apizee** widget becomes available in the interaction panel.
+
+    The customer's phone number is automatically pre-filled in the Apizee widget from the contact data associated with the interaction.
+  </Step>
+  <Step title="Start the video session">
+    Review the pre-filled phone number in the widget.
+
+    Click **Invite** to send the customer an SMS with a link to join the video call.
+
+    <Note>
+      The phone number field is pre-filled with the contact's mobile number from the current call. To send the invitation to a different number, update the phone number in the side panel before clicking **Invite**, or update it later in the Apizee platform.
+    </Note>
+  </Step>
+  <Step title="Log in to Apizee">
+    If you are not already signed in to the Apizee solution, a login prompt appears.
+
+    Enter your Apizee username and password, then click **Sign-In**.
+
+    <Note>
+      SSO authentication is supported with the Apizee for Genesys integration. If your organization uses SSO, use that option instead.
+    </Note>
+  </Step>
+  <Step title="Send the invitation">
+    Click **Send Invitation** to dispatch the SMS join link to the customer.
+  </Step>
+  <Step title="Allow camera and microphone access">
+    Your browser prompts you to allow camera and microphone access.
+
+    Accept the prompt to enable your video and audio.
+
+    <Tip>
+      If no browser prompt appears, check your browser's site permissions settings and make sure the Apizee domain is allowed to use your camera and microphone.
+    </Tip>
+  </Step>
+  <Step title="Join the video call">
+    You are automatically redirected to the Apizee ticket detail page for the newly created session.
+
+    When the customer taps the link in the SMS, accepts the legal terms, and grants camera access, a call signal notifies you that they are ready to connect.
+
+    The video call begins.
+  </Step>
+  <Step title="Assist the customer">
+    Use the full range of Apizee visual engagement tools — screen share, pointer annotation, snapshot capture, and more — to assist the customer during the session.
+  </Step>
+</Steps>
+
+## Session data in Genesys after the call
+
+Once the video session ends, Genesys records the interaction details in the **Participant Data** section of the conversation. You can access this section in the interaction details view.
+
+The following data is available for each interaction:
+
+| Field | Description |
+|---|---|
+| Assigned agent | The name of the Genesys agent who handled the interaction |
+| Video call flag | Confirms that an Apizee video session took place during this interaction |
+| Apizee report URL | A direct link to the full session report in the Apizee portal, including snapshots, events, and duration |
+| Duration | The total length of the video session |
+
+## Uninstall the Apizee for Genesys integration
+
+If you need to remove the Apizee integration from your Genesys Cloud environment, follow these steps in Genesys Admin:
+
+<Steps>
+  <Step title="Delete the Apizee widget">
+    In **Genesys Admin**, navigate to **Integrations** and delete the Apizee widget.
+  </Step>
+  <Step title="Delete the agent group">
+    In **Admin**, go to **Groups** and delete the group named **APIZEE\_WIDGET\_Agents**.
+  </Step>
+  <Step title="Delete the role">
+    In **Admin**, go to **Roles / Permissions** and delete the role named **APIZEE\_WIDGET\_Role**.
+  </Step>
+</Steps>
+
+<Note>
+  After completing these steps, the Apizee widget is fully removed from your Genesys environment. The system is clean and ready for reinstallation or permanent removal.
+</Note>

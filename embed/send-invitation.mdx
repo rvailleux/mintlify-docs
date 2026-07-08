@@ -1,0 +1,54 @@
+---
+title: "Send a Video Session Invitation via the Embed SDK"
+sidebarTitle: "Send Invitation"
+description: "Learn how to authenticate to the Apizee Embed video tool and send an SMS or email invitation to start a video session with a guest."
+---
+
+Before you can run a video session, you need to log in to the embedded video tool and invite your guest. The invitation delivers a join link to the guest by SMS or email. Once they tap the link and grant camera and microphone access, the video session begins.
+
+## Log in to the video tool
+
+<Note>
+  You must have an Apizee account to authenticate. Contact your administrator if you do not have credentials.
+</Note>
+
+<Steps>
+  <Step title="Open the video tool">
+    In your web application, locate the embedded Apizee video tool and click **Log in**.
+  </Step>
+  <Step title="Enter your credentials">
+    In the pop-up window that opens:
+    1. Enter your **email address** and **password**.
+    2. Check **Remember me** if you want to extend your authentication session.
+    3. Click **Sign In**.
+  </Step>
+  <Step title="Confirm you are logged in">
+    When the login information is correct, the authentication pop-up closes automatically and you can use the Embed video tool.
+  </Step>
+</Steps>
+
+## Send an invitation
+
+<Note>
+  If the Embed SDK is integrated with a platform that pre-fills guest contact details, the guest's phone number may already appear in the invitation form. If the number is correct, click **Invite and start** to proceed immediately.
+</Note>
+
+<Steps>
+  <Step title="Add guest contact details">
+    Enter a phone number or email address in the invitation field, then click **Add**.
+
+    <Warning>
+      You can invite only the maximum number of participants permitted for your session. This limit is set in your workflow configuration.
+    </Warning>
+  </Step>
+  <Step title="Start the session">
+    When all contact details are entered, click **Invite and start**.
+  </Step>
+  <Step title="Monitor the guest journey">
+    The timeline displays after you send the invitation. It shows the status of each guest as they receive the link and join the session.
+  </Step>
+</Steps>
+
+<Tip>
+  You can invite guests by both phone number (SMS) and email address in the same session. Add each contact separately before clicking **Invite and start**.
+</Tip>

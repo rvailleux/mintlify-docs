@@ -1,0 +1,245 @@
+---
+title: "Troubleshoot Salesforce, Genesys, and ServiceNow Integrations"
+sidebarTitle: "Integrations Troubleshooting"
+description: "Fix Apizee integration issues for Salesforce, Genesys Cloud, and ServiceNow: widget visibility, presence sync, routing, and connector setup."
+---
+
+Use this guide to resolve common issues with the Apizee connectors for Salesforce, Genesys Cloud, and ServiceNow. Select the tab for the product you're working with.
+
+---
+
+<Tabs>
+
+<Tab title="Salesforce">
+
+<AccordionGroup>
+
+<Accordion title="Video call not starting from Salesforce">
+**Symptoms:** The Apizee widget is missing from the Salesforce record page, or clicking the video button does nothing.
+
+**Check these first:**
+
+- The **Apizee Lightning component** is added to the record page layout for the Contact, Lead, or Case you're working on. Go to the page's layout settings in Setup to verify.
+- The logged-in Salesforce user has the **Apizee User permission set** assigned. Go to **Setup → Permission Sets → Apizee User** and check assigned users.
+- The Apizee connector package is **installed and up to date.** Go to **Setup → Installed Packages** to confirm the version.
+- The Salesforce org is **connected to the correct Apizee tenant** in **Setup → Apizee → Configuration**.
+
+<Note>
+  The Apizee Lightning component is only supported in the **Lightning Experience** (modern UI). It is not available in Salesforce Classic.
+</Note>
+</Accordion>
+
+<Accordion title="Session activity not logged as a Task record">
+**Symptoms:** After a video session, no Salesforce Task record is created for the Contact or Case.
+
+Automatic Task logging was introduced in the **June 2026 release**.
+
+**Check these first:**
+
+- Confirm you are on the **June 2026 release or later.** Earlier versions do not support automatic Task logging.
+- Go to **Setup → Apizee → Activity Logging** and verify the feature is enabled.
+- Check that the running user has **permission to create Task records** in Salesforce.
+- If you use non-standard Contact or Case fields, verify the **custom field mapping** is configured correctly under Activity Logging settings.
+
+Tasks are created with:
+- **Subject:** `Apizee session — {date} — {duration}`
+- **Status:** Completed (set automatically)
+</Accordion>
+
+<Accordion title="Click-to-call not working from phone fields">
+**Symptoms:** The click-to-call trigger doesn't appear when you hover over a phone number field.
+
+Click-to-call from phone fields was added in the **April 2026 release**.
+
+**Check these first:**
+
+- Go to **Setup → Apizee → Click-to-call** and confirm the feature is **enabled**.
+- Verify the phone field you're using is **mapped** in the click-to-call configuration. Standard fields (`Phone`, `MobilePhone`) are mapped by default; custom fields require explicit mapping.
+- Confirm the Lightning component is on a **supported page layout** — click-to-call is not available in Classic UI.
+</Accordion>
+
+<Accordion title="Connector installation or update fails">
+**Symptoms:** The managed package installation fails with an error.
+
+**Check these first:**
+
+- The installing user has the **System Administrator** profile in Salesforce.
+- There are **no pending Apex test failures** — run all tests and resolve failures before installing.
+- If you're updating from a version **older than V2**, contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals) for a migration guide before proceeding.
+
+For private app distribution updates, follow the steps in the [Apizee connector update guide](https://apizee.atlassian.net/wiki/spaces/IN/pages/4100947969).
+</Accordion>
+
+<Accordion title="Agentforce integration not working">
+**Symptoms:** The Apizee flow action doesn't trigger in Agentforce.
+
+**Check these first:**
+
+- The **Apizee for Agentforce** flow action is **published** and assigned to the relevant agent topic.
+- The Agentforce user's profile has the **Apizee User permission set** assigned.
+- The flow configuration references the **correct Apizee service** (queue or flow).
+</Accordion>
+
+<Accordion title="Events not appearing in the Apizee Events log">
+**Symptoms:** The **Apizee Events** tab shows no events after a session.
+
+**Check these first:**
+
+- The **Apizee Events** tab is accessible to the current user's Salesforce profile.
+- Events are near-real-time but may take up to **30 seconds** to appear after a session event.
+- If no events appear at all, verify that the **webhook from Apizee to Salesforce is configured and active** in **Setup → Apizee → Webhooks**.
+</Accordion>
+
+</AccordionGroup>
+
+</Tab>
+
+<Tab title="Genesys">
+
+<AccordionGroup>
+
+<Accordion title="Integration not connecting to Genesys Cloud">
+**Symptoms:** The Apizee integration shows as disconnected in Genesys Cloud, or the integration can't authenticate.
+
+**Check these first:**
+
+- The Apizee integration is **installed and enabled** in your Genesys Cloud organization under **Admin → Integrations**.
+- The **OAuth credentials** (Client ID and Client Secret) are correctly entered in the Apizee integration settings in Genesys.
+- The **Genesys Cloud region** in the Apizee connector settings matches your actual Genesys Cloud region (e.g., `mypurecloud.com` for US, `mypurecloud.ie` for EU).
+- The Apizee-side configuration points to the **correct Genesys Cloud environment URL**.
+</Accordion>
+
+<Accordion title="Agent presence not updating in Genesys">
+**Symptoms:** An agent's status in Genesys Cloud doesn't change to "On a session" when they're in an active Apizee call.
+
+Agent presence synchronization was improved in the **May 2026 release** (previously, status updates could take up to 30 seconds).
+
+**If presence is still not updating after May 2026:**
+
+- Verify the Apizee integration has the **Modify Agent Presence** OAuth scope granted in Genesys Cloud.
+- Check that the agent's **Genesys user account is linked** to the corresponding Apizee agent account.
+- Confirm the agent is using the **Apizee widget inside the Genesys Cloud interface** — presence sync only works when Apizee is used as an embedded widget within Genesys, not as a standalone session.
+</Accordion>
+
+<Accordion title="Transfer to queue failing">
+**Symptoms:** When an agent tries to transfer an active Apizee session to a Genesys routing queue, the transfer fails silently.
+
+This was caused by a bug where the routing queue name was not passed during transfer. It was **fixed in the April 2026 release** — no configuration changes are needed if you're on that release or later.
+
+**If transfers are still failing after April 2026:**
+
+- Verify the transfer-to-queue flow is configured with the **correct queue name** (exact match required).
+- Check the **Genesys routing configuration** — the queue must exist and be active.
+- Confirm you're on the April 2026 release or later in your Apizee integration settings.
+</Accordion>
+
+<Accordion title="Session data not appearing in Genesys conversation details">
+**Symptoms:** After a session, the Genesys conversation record doesn't show Apizee session metadata.
+
+**Check these first:**
+
+- Apizee session data is attached to the Genesys conversation via the integration's **event hooks** — confirm the hooks are active in the Apizee integration settings in Genesys.
+- There can be a delay of up to **2 minutes** before session metadata appears in the conversation record.
+</Accordion>
+
+<Accordion title="How do I uninstall the Apizee Genesys integration?">
+If you need to remove the Apizee integration from your Genesys Cloud organization, follow the steps in the Apizee for Genesys uninstall guide available in the Genesys integration documentation.
+
+For assistance, contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Accordion>
+
+</AccordionGroup>
+
+</Tab>
+
+<Tab title="ServiceNow">
+
+<AccordionGroup>
+
+<Accordion title="Connector installation fails">
+**Symptoms:** Installing the Apizee connector from the ServiceNow Store fails, or the ZIP import returns an error.
+
+**Check these first:**
+
+- You are installing **connector v3.1 or later**, which supports scoped applications and the ServiceNow Vancouver release. Earlier versions required a global app — install from the ServiceNow Store to get the latest version.
+- The installing user has the **admin role** in ServiceNow.
+- If installing from a ZIP file (pre-Store versions), verify the package version matches your ServiceNow release.
+
+<Note>
+  For private distribution updates or if you need a version not yet on the Store, contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Note>
+</Accordion>
+
+<Accordion title="Video session not starting from an incident">
+**Symptoms:** There's no Apizee button on the incident form, or clicking it does nothing.
+
+**Check these first:**
+
+- The **Apizee widget is added** to the incident form layout in ServiceNow.
+- The logged-in user has the **`x_apizee_connector.user` role** (or an equivalent custom role) assigned.
+- The connector is configured with a **valid API key** in **System Properties → Apizee**.
+
+<Note>
+  Sessions must be started **from the incident page** to be automatically linked to that incident. Sessions started from other entry points are not linked automatically.
+</Note>
+</Accordion>
+
+<Accordion title="Incident not automatically linked to a session">
+**Symptoms:** After a session, the incident record doesn't show a linked Apizee session.
+
+Automatic incident-to-session linking was introduced in the **May 2026 release (connector v3.1+)**.
+
+**If sessions are not linking to incidents:**
+
+- Confirm you are on **connector v3.1 or later**.
+- Retroactive linking **does not apply** to sessions that occurred before the v3.1 upgrade.
+- The session must be initiated **from the incident page** in ServiceNow — this is what triggers the automatic link.
+</Accordion>
+
+<Accordion title="Metrics not showing in the dashboard">
+**Symptoms:** The Apizee metrics dashboard is blank or shows no data.
+
+**Check these first:**
+
+- The user has the **`x_apizee_connector.admin` role** — this role is required to view the metrics dashboard.
+- Data is aggregated and may take up to **15 minutes** to reflect completed sessions.
+- Confirm the metrics feature is **enabled** in **System Properties → Apizee → Metrics**.
+</Accordion>
+
+<Accordion title="Events not appearing in the events log">
+**Symptoms:** No events appear in the Apizee events log in ServiceNow after a session.
+
+**Check these first:**
+
+- Events are near-real-time but may take up to **60 seconds** to appear.
+- Verify the **Apizee webhook is configured** in **System Properties → Apizee → Webhooks**.
+- Check **System Logs → Application Logs** in ServiceNow for any errors related to the Apizee connector app.
+</Accordion>
+
+<Accordion title="Different behavior in the Classic UI">
+**Symptoms:** Features that work in the modern ServiceNow UI don't work in the Classic UI.
+
+The ServiceNow Classic UI (prior to the San Diego release) uses a separate connector module with limited functionality.
+
+Key limitations in Classic UI:
+- Automatic incident linking is **not supported**.
+- The metrics dashboard is **not supported**.
+
+For Classic UI-specific steps and documentation, refer to the **Apizee for ServiceNow — Classic UI** section of the Apizee documentation.
+
+<Tip>
+  If possible, upgrade to the modern ServiceNow UI to access the full feature set of the Apizee connector.
+</Tip>
+</Accordion>
+
+</AccordionGroup>
+
+</Tab>
+
+</Tabs>
+
+---
+
+<Note>
+  Can't find a solution? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals) and mention which integration (Salesforce, Genesys, or ServiceNow) and connector version you're using.
+</Note>

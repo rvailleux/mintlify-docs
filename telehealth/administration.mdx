@@ -1,0 +1,202 @@
+---
+title: "Configure and Administer Apizee Telehealth"
+sidebarTitle: "Administration"
+description: "Complete administrator guide for managing users, services, billing, moderation, geolocation, notifications, and consent in Apizee Telehealth."
+---
+
+This guide covers all administrative tasks in the Apizee portal for the Telehealth product. You must be an **administrator** and logged in to perform these operations.
+
+## Create users
+
+Apizee Telehealth supports three methods for creating user accounts. Navigate to **Company → Users** and click **Add a user** to get started.
+
+### With email confirmation
+
+1. Enter the user's email address.
+2. Click **Save**.
+
+The new user receives a validation link and login by email. They set their own password on first sign-in.
+
+### Without email confirmation
+
+1. Enter the user's email address and set a password directly.
+2. Click **Save**.
+
+The user receives their credentials immediately and can sign in without any email step.
+
+### From a CSV file
+
+1. Prepare a spreadsheet with the required user fields.
+2. Save it as a CSV file.
+3. In the **Add a user** window, click **Import CSV file** and upload the file.
+
+All users in the file are created in one operation — ideal for onboarding large teams.
+
+<Tip>
+  For information about permissions and access levels, see the **User roles** page in your portal.
+</Tip>
+
+## Create a service
+
+Each teleconsultation service appears as a distinct entry point in the portal menu.
+
+<Steps>
+  <Step title="Open Services management">
+    In the left-hand menu, under **Configuration**, click **Services management**.
+  </Step>
+  <Step title="Add a service">
+    Click **Add service** and choose the appropriate service type for teleconsultations.
+  </Step>
+  <Step title="Name the service">
+    Enter a name — this is how it will appear in the portal menu.
+  </Step>
+  <Step title="Confirm">
+    Click **Add**. The new service appears in the left-hand menu immediately.
+  </Step>
+</Steps>
+
+## Configure Quick Invitation
+
+The Quick Invitation lets practitioners send an instant session link by email or SMS without scheduling in advance.
+
+1. Click the service you want to configure, then click the **Configuration** tab.
+2. Under **Quick invitation**, choose the notification channel: **email**, **SMS**, or both.
+3. Set the default invitation template.
+4. Click **Save**.
+
+## Activate online billing
+
+Online billing is unique to Apizee Telehealth. It integrates with Stripe to let practitioners charge patients for teleconsultations.
+
+<Steps>
+  <Step title="Open the Billing tab">
+    Click **Company → Company account**, then click the **Billing** tab.
+  </Step>
+  <Step title="Enable your billing mode">
+    Click the **switch** next to the mode(s) you want to activate:
+    - **Transfer to business account** — payments go to the organization's bank account.
+    - **Transfer to individual account** — payments go directly to each practitioner's bank account.
+    - **Both** — practitioners choose the destination account at billing time.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+For full Stripe setup instructions, see [Online Billing](/telehealth/online-billing).
+
+## Configure teleconsultation moderation and entry
+
+<Steps>
+  <Step title="Open service configuration">
+    Click the service you want to configure, then click the **Configuration** tab.
+  </Step>
+  <Step title="Set joining options">
+    Under **Joining a session**, enable the options you need:
+
+    | Option | Effect |
+    |---|---|
+    | **Enter with a user account** | Practitioners log in with their portal credentials. |
+    | **Enter as a guest** | Patients join with a pseudonym or their real name — no account needed. |
+    | **Individual appointment** | Only one patient at a time. Others queue in the waiting room. Activates moderation automatically. |
+    | **Access with a security code** | Patients enter a code received by message before joining. |
+    | **Moderate participant admission** | Practitioner manually admits or declines each patient from the waiting room. |
+    | **Peripherals selection on join** | Patients choose whether to enable camera and microphone when entering. |
+    | **Music on hold** | Enable or disable background music in the waiting room. |
+    | **Join by phone** | Allow patients to dial in via a phone number. |
+    | **Join by QR code** | Allow patients to scan a QR code to join. |
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+## Activate geolocation
+
+Geolocation records the patient's approximate location at the time of the teleconsultation. This can be useful for regulatory compliance in some jurisdictions.
+
+1. In the service **Configuration** tab, locate the **Geolocation** section.
+2. Toggle geolocation on.
+3. Click **Save**.
+
+Patients will be prompted to share their location when they join the session.
+
+## Customize notification templates
+
+Notification templates control the content of invitation emails and SMS messages sent to patients.
+
+<Steps>
+  <Step title="Open the Notification templates tab">
+    Click the service you want to configure, then click the **Notification templates** tab.
+  </Step>
+  <Step title="Add a new template">
+    Click **Add new template**, enter a name and description, and click **Create**.
+  </Step>
+  <Step title="Customize the template">
+    Edit the email and SMS versions independently. Use **Tags** to insert session-specific information (practitioner name, date, join link, etc.). Set the header image, language, and layout. Click **Save**.
+  </Step>
+</Steps>
+
+<Note>
+  For SMS templates, keep in mind that one SMS = 160 characters. Avoid special characters, as they reduce the allowed length.
+</Note>
+
+## Configure consent
+
+Consent settings let you require patients to agree to data processing or session recording terms before joining.
+
+1. Click the service configuration, then navigate to the **Consent** section.
+2. Enable the consent requirement.
+3. Customize the consent text to meet your compliance requirements.
+4. Click **Save**.
+
+Patients will see the consent form before every session on this service.
+
+## Activate the satisfaction survey
+
+Collect patient feedback automatically after each teleconsultation.
+
+<Steps>
+  <Step title="Open survey settings">
+    In the service configuration, go to **Services management**, click **Edit**, and navigate to the survey section.
+  </Step>
+  <Step title="Enable and configure">
+    Toggle the survey on and add your questions (rating, open text, or other types).
+  </Step>
+  <Step title="Save">
+    Click **Save**. The survey appears to patients at the end of each session.
+  </Step>
+</Steps>
+
+Survey results are available in **Statistics → Survey** in the portal.
+
+## Customize the interface
+
+<Steps>
+  <Step title="Open the graphic theme settings">
+    Click **Company → Company account**, then navigate to the **Theme** section.
+  </Step>
+  <Step title="Upload logos">
+    Upload a **square logo** (used in the portal and session interface) and a **rectangular logo** (used in notification emails).
+  </Step>
+  <Step title="Set colors and backgrounds">
+    Choose your brand colors and optionally upload a background image for the waiting room or session.
+  </Step>
+  <Step title="Save">
+    Click **Save**. Changes apply to all Telehealth services in your account.
+  </Step>
+</Steps>
+
+You can also customize text labels on the interface (button names, labels, page titles) using **Customize texts on the interface**.
+
+## Configure file storage lifespan
+
+Set how long shared files (prescriptions, images, documents) are retained after a session ends.
+
+1. Click the service you want to configure, then the **Configuration** tab.
+2. In the **Files** section, set the **storage lifespan** in days.
+3. Click **Save**.
+
+<Warning>
+  Files are permanently deleted after the configured lifespan. Remind practitioners and patients to download important files — such as prescriptions — before this period expires.
+</Warning>

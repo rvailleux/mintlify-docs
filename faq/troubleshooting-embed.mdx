@@ -1,0 +1,164 @@
+---
+title: "Troubleshoot the Apizee Embed SDK"
+sidebarTitle: "Embed Troubleshooting"
+description: "Fix Apizee Embed SDK issues: widget not loading, authentication errors, guest join failures, webhook delivery, and SSO configuration problems."
+---
+
+Use this guide to resolve common issues with the Apizee Embed widget, SDK, and portal. If you recently upgraded to v3.5.x, also check the [breaking changes](#webhook-postmessage-format-changed-after-an-update) section — several API and postMessage signatures changed in that release.
+
+---
+
+<AccordionGroup>
+
+<Accordion title="The widget is not loading on the page">
+**Symptoms:** The Apizee Embed widget doesn't appear, or the page shows a blank space where the widget should be.
+
+**Check these first:**
+
+- The Embed `<script>` tag is present in the page and **loads before** the `ApizeeEmbed.init()` call.
+- There are **no JavaScript errors** blocking script execution. Open your browser's DevTools (F12) and check the **Console** tab for errors.
+- Your domain is **whitelisted** in the Embed portal under **Settings → Allowed domains**. Requests from unlisted domains are silently blocked.
+- Your site's **Content Security Policy (CSP)** headers permit the Embed script origin. Check your CSP for `script-src` directives that may be blocking the script.
+
+**For Single-Page Applications (SPAs):**
+
+If the widget loads correctly on the first page view but disappears after a navigation event, you need to call `ApizeeEmbed.init()` again after each route change. Alternatively, upgrade to **v3.5.x**, which includes a deferred initialization guard that handles this automatically.
+</Accordion>
+
+<Accordion title="Authentication error — agents can't log in">
+**Symptoms:** The login page doesn't appear, or logging in returns an error.
+
+Since **Embed v3.5.x**, agents must authenticate with their Apizee credentials before using the widget. Unauthenticated access is no longer permitted.
+
+**Check these first:**
+
+- The **user account exists** in the Embed portal. Accounts not created in the portal cannot log in.
+- The user's **role has the correct permissions** assigned in Keycloak (permissions moved to Keycloak in the May 2026 refactor). Go to **Administration → Users → Roles** to verify and reassign permissions.
+- **Clear browser cookies and cache**, then try again — a stale session cookie can block the login flow.
+- If you use **SSO (SAML or Microsoft Entra ID)**: verify that your identity provider's federation metadata is correctly configured in **Administration → SSO**. After the May 2026 Keycloak migration, attribute mappings may need to be updated.
+
+<Warning>
+  Ensure all agent accounts are created in the Embed portal **before** deploying the v3.5.x widget to production. Agents without accounts will be unable to start sessions.
+</Warning>
+</Accordion>
+
+<Accordion title="Guest can't join a session">
+**Symptoms:** The guest clicks the invitation link but can't enter the session.
+
+**Check these first:**
+
+- The **invitation link has not expired.** Links expire after the configured session timeout. Resend the invitation if needed.
+- The guest is using a **compatible browser**: Chrome, Firefox, Edge, or Safari on iOS 14+. Chrome and Firefox on iOS are not supported for video.
+- The guest **allowed camera and microphone access** when the browser prompt appeared.
+- The session is **still open on the agent side.** If the agent closed the session, the guest won't be able to join.
+
+**Known regression (v3.5.0):**
+
+If guests were unable to join sessions between April and May 2026, this was caused by a known regression introduced in v3.5.0 (CVE-2026-2386). The fix was released in **v3.5.1**. Upgrade to v3.5.1 or later to resolve this.
+</Accordion>
+
+<Accordion title="Invitation sending fails with a 429 error">
+**Symptoms:** Sending an invitation from Salesforce, Zendesk, or the Sandbox integration returns a `429 Too Many Requests` error.
+
+This was a known bug fixed in **v3.5.0**.
+
+**If you are seeing this error on v3.5.0 or later:**
+
+- Check that your integration is **not retrying invitations in a tight loop.** Add a delay (at least 1–2 seconds) between retry attempts.
+- Verify that the **Service Account token is valid** and has not expired. Regenerate the token in the Embed portal if needed.
+- If the error persists, contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Accordion>
+
+<Accordion title="Webhooks not receiving events">
+**Symptoms:** You configured webhook subscriptions via Hook0 but events are not arriving at your endpoint.
+
+**Check these first:**
+
+- Your webhook endpoint is **publicly accessible** — it must not be on `localhost` or behind a firewall. Test from an external tool (e.g., Postman or a webhook testing service).
+- Check the **Hook0 delivery log** in the Embed portal under **Administration → Webhooks** for failed delivery attempts and HTTP response codes.
+- Verify that the **correct event types are subscribed** in Hook0. If you only subscribed to `session.end`, you won't receive `invitation.sent` events.
+- **Trigger a manual test** from the Embed portal to rule out a configuration issue on your endpoint.
+
+Supported webhook events include: `session.start`, `session.end`, `invitation.sent`, and `transcription.ready`.
+
+All events use the standardized payload format:
+
+```json
+{
+  "key": "session.end",
+  "status": "delivered",
+  "success": true,
+  "payload": { ... },
+  "timestamp": "2026-06-01T14:30:00Z"
+}
+```
+</Accordion>
+
+<Accordion title="SSO configuration problems">
+**Symptoms:** Users can't log in via SSO, or the SSO redirect fails.
+
+**Check these first:**
+
+- Federation metadata (for SAML or Microsoft Entra ID) is correctly configured in **Administration → SSO** in the Embed portal.
+- After the **May 2026 Keycloak permission refactor**, verify that your identity provider's attribute mappings are still correct — the role schema changed.
+- If the **login page is stuck in English**, upgrade to v3.5.0 or later. This was a known bug where the language setting was not respected on the SSO login page.
+- For **JWT-based SSO** (available from Cloud 7.3.6): configure your public key (x509 or RSA) in the new **Custom Domain** tab of the SSO settings. The `POST /token` endpoint accepts a JWT signed by your identity provider.
+
+<Note>
+  If you use Okta, Azure AD, or another enterprise IdP that issues JWT tokens, you can use JWT-based SSO for a seamless, password-free authentication flow.
+</Note>
+</Accordion>
+
+<Accordion title="Service Account issues">
+**Symptoms:** API calls or integrations using the Service Account fail to authenticate.
+
+**Check these first:**
+
+- The **Service Account token has not expired.** Regenerate it in the Embed portal if needed.
+- The Service Account has the **correct permissions** for the actions being performed. Since the May 2026 Keycloak refactor, permissions are managed in **Administration → Users → Roles**.
+- The API endpoint being called is **correct for your Embed version.** The Embed REST API was updated in v3.5.x — check the API reference for any changed routes.
+</Accordion>
+
+<Accordion title="Session not visible in the portal after ending">
+**Symptoms:** A completed session doesn't appear under **Sessions** in the Embed portal.
+
+**Check these first:**
+
+- The agent was **authenticated during the session.** Unauthenticated sessions are not logged (mandatory from v3.5.x).
+- The session was created **via an interaction.** Since v3.5.x, session creation automatically creates a linked interaction record, which is required for the session to appear in history.
+- Allow a few minutes — sessions typically appear within **2–3 minutes** of ending.
+- If you're an IT Operator, verify the **tenant configuration** in the Back-Office to ensure session logging is enabled.
+</Accordion>
+
+<Accordion title="Webhook postMessage format changed after an update">
+**Symptoms:** Your front-end integration broke after upgrading to v3.5.x.
+
+The following **breaking changes** were introduced in v3.5.0:
+
+| Change | Old behaviour | New behaviour |
+|---|---|---|
+| `nP` URL parameter | Accepted | **Removed** — use `interactionTemplate` instead |
+| `number_of_participants` postMessage | Sent on participant count change | **Removed** |
+| `onSessionEnd` callback | Received `sessionId` (string) | Now receives `{ sessionId, duration, rating }` |
+| Invitation/transcription postMessage | Varied format | Standardized: `{ key, status, success, payload, timestamp }` |
+
+Review your integration code against these changes and update accordingly.
+</Accordion>
+
+<Accordion title="Language detection not working correctly">
+**Symptoms:** The Embed interface is showing the wrong language, or the login page is stuck in English.
+
+- **Pass the `lang` URL parameter explicitly** to override auto-detection. For example: `?lang=es` for Spanish, `?lang=de` for German, `?lang=it` for Italian, `?lang=fr` for French, `?lang=nl` for Dutch, `?lang=en` for English.
+- Confirm the desired language is **enabled for your tenant** in the Embed portal.
+- If the login page is stuck in English, this was a bug fixed in **v3.5.0** — upgrade to resolve it.
+
+Automatic browser language detection was introduced in v3.5.x and relies on the browser's `Accept-Language` header.
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+<Note>
+  If none of the above resolves your issue, contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals) with your Embed version number and a description of the problem.
+</Note>

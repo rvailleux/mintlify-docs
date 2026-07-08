@@ -1,0 +1,50 @@
+---
+title: "Start Video Calls with Salesforce Agentforce"
+sidebarTitle: "Agentforce"
+description: "Configure Salesforce Agentforce to automatically escalate unresolved customer chats to a live video call, creating Contact and Case records automatically."
+---
+
+The Apizee integration with Salesforce Agentforce enables your AI agent to escalate a customer chat conversation directly to a live video call — without manual intervention from a human agent at the triage stage. When Agentforce determines that a video call is the right next step, it collects the customer's details, creates the necessary Salesforce records, and flags the Case for video follow-up.
+
+<Note>
+  Before using this feature, make sure Agentforce is configured in your Salesforce environment and the Apizee extension is installed. Contact your Salesforce administrator if you are unsure.
+</Note>
+
+## How escalation works
+
+During a conversation between a customer and the Agentforce chatbot, a video call escalation is triggered in one of three situations:
+
+1. **The customer requests it** — the customer explicitly asks to speak with an agent over video.
+2. **Agentforce cannot resolve the issue** — the chatbot reaches the limit of its knowledge or scripted flows.
+3. **The problem cannot be described** — the customer is unable to explain their issue through text alone.
+
+## What Agentforce collects
+
+Before creating any records, Agentforce asks the customer for:
+
+- **Full name**
+- **Phone number**
+
+<Note>
+  Agentforce requires a valid mobile phone number to send the video invitation SMS later in the flow.
+</Note>
+
+## What Agentforce creates automatically
+
+Once the customer provides their details, Agentforce performs the following actions in Salesforce:
+
+1. **Creates a new Contact** — using the name and phone number supplied by the customer.
+2. **Creates a new Case** — linked to the newly created Contact.
+3. **Flags the Case for video** — marks the Case so that the assigned agent knows to initiate a video call with the customer.
+
+<Tip>
+  Once the Case is created and flagged, you are ready to launch a video call with the customer from the Case record. See [Send a Video Invitation](/integrations/salesforce/send-invitation) to continue the flow.
+</Tip>
+
+## Prerequisites
+
+| Requirement | Details |
+|---|---|
+| Agentforce configured | Agentforce must be set up and active in your Salesforce org |
+| Apizee extension installed | The Apizee connector must be installed and enabled |
+| Valid mobile number from customer | Required for SMS delivery of the video join link |

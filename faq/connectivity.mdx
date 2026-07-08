@@ -1,0 +1,122 @@
+---
+title: "Fix Video Session Connection Issues in Apizee"
+sidebarTitle: "Connectivity"
+description: "Troubleshoot connection problems in Apizee: can't join a session, poor video quality, network requirements, and browser compatibility."
+---
+
+Connection issues during a video session are usually caused by one of three things: an incompatible browser, a restrictive network, or an incorrect account status. Use the checks below to diagnose and fix the most common connectivity problems.
+
+---
+
+<AccordionGroup>
+
+<Accordion title="I can't join the session (guest)">
+If you received an invitation but can't join the session, check the following:
+
+- **You are using a compatible browser.** On desktop, use Chrome, Firefox, Opera, or Edge. On iPhone or iPad, use Safari (iOS 14 or later). Chrome and Firefox on iOS are not supported for video sessions.
+- **You clicked the link in the invitation.** Don't type the URL manually — use the link in the SMS or email you received.
+- **It's time for your appointment.** Confirm the session hasn't expired and that you're joining at the scheduled time.
+- **Your device has sufficient battery.** A session requires sustained processing; a low battery can cause issues.
+- **You entered your name and clicked Join.** The session page asks for your name before you can proceed.
+
+<Note>
+  If you're still unable to join after checking all of the above, contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Note>
+</Accordion>
+
+<Accordion title="I can't join the session (agent or organizer)">
+If you're an agent or organizer who can't connect to a session, check the following:
+
+- **You are using a compatible browser.** Use Chrome, Firefox, Opera, or Edge on desktop.
+- **Your portal status is set to Available.** If your status is **Busy** or **Unavailable**, you won't be able to start or join sessions.
+
+  To change your status:
+  1. In the portal, click your **profile thumbnail** in the top right.
+  2. In the status drop-down, select **Available**.
+  3. Refresh the page and try again.
+
+- **You are logged in to the portal** and clicked the **Join** button on the session page.
+
+<Note>
+  Still having trouble? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Note>
+</Accordion>
+
+<Accordion title="The video or audio keeps cutting out">
+Interruptions in video or audio are almost always caused by an unstable internet connection.
+
+**Minimum requirement:** 300 kb/s. **Recommended:** 4G/LTE or better.
+
+To diagnose and fix the issue:
+
+1. During the session, click the **network quality** icon in the call bar.
+2. If your connection quality is poor, try the following:
+
+| On a mobile phone | On a computer |
+|---|---|
+| Enable Wi-Fi and switch to a stable wireless network. | Connect directly to your modem with an Ethernet cable. |
+| If quality is still poor, turn off your camera and continue with audio only. | If quality is still poor, turn off your camera and continue with audio only. |
+
+<Tip>
+  Closing other applications or browser tabs that use bandwidth (video streaming, large file downloads) can also improve session quality.
+</Tip>
+</Accordion>
+
+<Accordion title="Which browsers are compatible with Apizee?">
+Apizee works in all major modern browsers without any plugin or installation.
+
+**Desktop (Windows / macOS / Linux):**
+- Google Chrome (v45+)
+- Mozilla Firefox (v46+)
+- Opera (v35+)
+- Microsoft Edge (v79+)
+- Safari (macOS, v11+)
+
+**Mobile:**
+- **iOS:** Safari on iOS 14 or later only. Chrome, Firefox, and Edge on iOS are **not** supported for audio/video.
+- **Android:** Chrome (v59+), Firefox (v54+), Opera (v40+), Edge (v79+), Samsung Internet (v7.2+)
+
+<Warning>
+  If you're on an iPhone or iPad, you must use **Safari**. Other browsers on iOS cannot access the camera and microphone for WebRTC video sessions.
+</Warning>
+</Accordion>
+
+<Accordion title="What are the network requirements for Apizee?">
+Apizee uses the WebRTC protocol, which requires the following:
+
+| Parameter | Minimum | Recommended |
+|---|---|---|
+| Bandwidth | 300 kb/s | 2.4 MB/s |
+| Connection type | Any | 4G/LTE or wired Ethernet |
+| Latency | — | Under 150 ms |
+
+**Firewall and proxy considerations:**
+
+WebRTC requires that UDP ports are open for peer-to-peer communication. If your organization uses a strict firewall or proxy, check with your IT team to ensure WebRTC traffic is not blocked.
+
+<Note>
+  If your network blocks UDP traffic, Apizee will attempt to fall back to TCP, but this may reduce quality.
+</Note>
+</Accordion>
+
+<Accordion title="How do I transfer a session from my phone to my computer?">
+If you started a session on your mobile phone and want to switch to your computer:
+
+**Option 1 — Copy the session link:**
+1. On your mobile, copy the session URL from your browser's address bar.
+2. On your computer, paste the link into your browser's address bar and press Enter.
+3. Click **Join conference**.
+
+**Option 2 — Request a new invitation:**
+1. Ask the session organizer (agent) to send a new invitation to your email address.
+2. On your computer, open the email and click the link.
+3. Click **Join conference**.
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+<Note>
+  Can't find a fix? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals) for assistance.
+</Note>

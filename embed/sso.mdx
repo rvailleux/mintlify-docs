@@ -1,0 +1,116 @@
+---
+title: "Configure SSO with Microsoft Entra ID for Apizee Embed"
+sidebarTitle: "SSO"
+description: "Retrieve the Microsoft Entra ID data required to configure SAML federation for Apizee Embed SSO, including metadata URL and user identifier."
+---
+
+Apizee Embed supports Single Sign-On (SSO) through SAML federation. This page walks you through collecting the configuration data from Microsoft Entra ID (formerly Azure Active Directory) that you need to share with Apizee to establish the SAML-based SSO flow.
+
+The procedure is performed by the **Microsoft Entra ID tenant administrator** and produces a set of values to hand off to your Apizee integration partner.
+
+<Note>
+  **Prerequisites:**
+  - You must have administrator access to the Microsoft Entra ID tenant.
+  - You must be able to create an **Enterprise application**.
+  - You must have permission to configure **Single Sign-On (SAML)**.
+</Note>
+
+---
+
+## What you will collect
+
+During this procedure, you will retrieve the following values from Microsoft Entra ID:
+
+| Value | Description |
+|-------|-------------|
+| **SAML IdP metadata URL** | The federation metadata URL of your Entra ID tenant for this application. |
+| **Login URL** | The SAML login endpoint used to initiate the SSO flow. |
+| **Microsoft Entra Identifier** | The identity provider issuer identifier. |
+| **SAML signing certificate (Base64)** | The certificate used to sign SAML assertions. |
+| **User identifier attribute (NameID)** | The attribute used to uniquely identify users during the SSO flow. |
+
+---
+
+## Create an enterprise application
+
+<Steps>
+  <Step title="Open the Microsoft Entra admin center">
+    Navigate to the **Microsoft Entra admin center** in your browser.
+  </Step>
+  <Step title="Go to Enterprise applications">
+    In the left navigation panel, click **Enterprise applications**.
+  </Step>
+  <Step title="Create a new application">
+    Click **New application**.
+  </Step>
+  <Step title="Set up a custom application">
+    1. Click **Create your own application**.
+    2. Enter a **name** for the application.
+    3. Select **Integrate any other application you don't find in the gallery (Non-gallery)**.
+    4. Click **Create**.
+  </Step>
+  <Step title="Confirm creation">
+    The enterprise application is created and you are redirected to its configuration page.
+  </Step>
+</Steps>
+
+---
+
+## Retrieve the SAML federation metadata
+
+<Steps>
+  <Step title="Open Single sign-on settings">
+    On the application configuration page, locate the **Manage** section and click **Single sign-on**.
+  </Step>
+  <Step title="Select SAML">
+    Select **SAML** as the single sign-on method.
+  </Step>
+  <Step title="Copy the App Federation Metadata URL">
+    In the **SAML Certificates** section, locate the **App Federation Metadata Url** field.
+
+    Copy the complete URL displayed in this field and save it in your integration documentation.
+  </Step>
+</Steps>
+
+You now have the **SAML IdP metadata URL**. This URL provides the full federation metadata of your Microsoft Entra ID tenant for this application, including the login URL, issuer identifier, and signing certificate.
+
+---
+
+## Verify the user identifier attribute
+
+<Steps>
+  <Step title="Open Attributes & Claims">
+    On the SAML configuration page, locate the **Attributes & Claims** section and click **Edit**.
+  </Step>
+  <Step title="Inspect the Name ID claim">
+    Select the claim **Unique User Identifier (Name ID)** and check the configured **Source attribute**.
+  </Step>
+  <Step title="Update if needed">
+    If necessary, change the source attribute to the email attribute used by your organization.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+The user identifier attribute is now configured and ready to be shared.
+
+---
+
+## Share the configuration with Apizee
+
+Once you have completed the steps above, send the following information to your Apizee integration partner:
+
+- SAML IdP metadata URL
+- Login URL
+- Microsoft Entra Identifier
+- SAML signing certificate (Base64)
+- User identifier attribute used for NameID
+
+<Note>
+  These values do not expose user credentials. The metadata and certificates only describe the identity provider configuration required to establish the SAML federation.
+</Note>
+
+<Tip>
+  If you encounter errors during tenant creation or SSO configuration in the Apizee back-office (for example, a Keycloak permission error), contact your administrator. The back-office uses Keycloak internally to manage identity provider connections, and configuration issues may require administrator-level access to resolve.
+</Tip>

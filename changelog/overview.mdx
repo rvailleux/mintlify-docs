@@ -1,0 +1,352 @@
+---
+title: "Apizee Changelog: Latest Updates and Releases"
+sidebarTitle: "Changelog"
+description: "Stay up to date with the latest Apizee releases: new features, improvements, and bug fixes for Visual Engagement, Embed, and Integrations."
+---
+
+Stay up to date with what's new across the Apizee product lines. This page lists releases for Visual Engagement (Video Assistance, Meetings, Telehealth), the Embed SDK, and integration connectors (Salesforce, Genesys, ServiceNow).
+
+---
+
+## Visual Engagement
+
+Updates to Video Assistance, Multi-participant Assistance, Meetings, and Telehealth.
+
+<AccordionGroup>
+
+<Accordion title="2026-06-30 — Cloud 7.5.0: Configurable Reference field in Diag invitation form">
+**New features & improvements**
+
+- Administrators can now set the **Reference** field in Diag invitation forms as optional or required per service — guests can be required to fill in a reference number before joining.
+- Geolocation links now render correctly in PDF exports (was missing in some configurations).
+
+`Tags: new-feature · improvement`
+</Accordion>
+
+<Accordion title="2026-06-16 — Cloud 7.4.5 · Meet 4.43.1 · Diag 2.24.4: Clearer notifications, ghost stream fix">
+**Improvements**
+
+- SMS and email invitation notifications have been rewritten to be shorter and clearer.
+- The **Reminder** field in invitation forms is now adaptive and adjusts to the channel selected.
+
+**Bug fixes**
+
+- Meet: ghost video stream no longer appears after a participant reconnects (ApiRTC 5.0.35).
+- Meet: rear-camera activation on iOS is now stable after the 4.43.0 regression.
+- Diag: language selection is now correctly applied throughout the guest session.
+- Multiple fixes for invitation edge cases, conference payment flow, and CSV export formatting.
+
+`Tags: improvement · fix`
+</Accordion>
+
+<Accordion title="2026-04-20 — Cloud 7.4.3 · Meet 4.43.0: Rear camera on entry, phone-audio UX">
+**New features**
+
+- Meet sessions can now be configured to **activate the rear camera automatically** when a guest joins — useful for field-inspection scenarios.
+- Phone-audio sessions (no video) now show a simplified interface where the microphone button is always visible and camera controls are hidden.
+
+**Improvements**
+
+- Admin configuration screens display a clearer message when a setting is inherited from a parent service.
+- TLS 1.3 is now supported; Nginx updated to the latest stable release.
+
+**Bug fixes**
+
+- SMS messages longer than one segment are now split correctly without truncation.
+
+`Tags: new-feature · improvement · fix`
+</Accordion>
+
+<Accordion title="2026-02-25 — Cloud 7.3.16 · Meet 4.42.3 · Diag 2.24.3: Optional invitation channels">
+**New feature — optional invitation channels**
+
+You can now **disable automatic SMS or email sending** while still collecting the guest's contact information. This lets agents or integrations dispatch the invitation via an alternative channel (WhatsApp, N8N automation, etc.) without the platform sending a duplicate notification.
+
+**Bug fixes**
+
+- Meet: launcher button URL length limit raised (previously truncated long URLs).
+- Diag: ticket state transitions are now applied correctly after an agent closes a session.
+- Meet: recording no longer stops when an agent manually hangs up and then re-joins.
+- Meet: the organizer tab no longer displays a blank section in certain configurations.
+
+`Tags: new-feature · fix`
+</Accordion>
+
+<Accordion title="2026-02-18 — Cloud 7.4.0: Laravel 12 upgrade">
+The Cloud platform has been upgraded to **Laravel 12**. This is an infrastructure update with no change to end-user behaviour; it improves long-term maintainability and unlocks future performance work.
+
+`Tags: improvement`
+</Accordion>
+
+<Accordion title="2026-01-07 — Cloud 7.3.15 · Meet 4.42.2 · Diag 2.24.1: Calendar invitations for DiagConf, black screen fix">
+**New feature**
+
+- Scheduled **DiagConf** (multi-participant) invitations now include an **ICS calendar attachment** so guests can add the session directly to their calendar.
+
+**Bug fixes**
+
+- Black screen on Microsoft Edge + iOS: resolved by an ApiRTC update (3.66.2) addressing a WebRTC stream subscription edge case.
+
+`Tags: new-feature · fix`
+</Accordion>
+
+<Accordion title="2026-01-07 — Cloud 7.3.14 · Meet 4.42.1 · Diag 2.24.0: Bug fixes">
+- Photo thumbnails captured on mobile are now displayed with the correct orientation (portrait photos were rotated 90°).
+- Meet: stream subscriptions are re-established correctly after a network reconnect.
+- Diag: the end-session confirmation popup now always appears when an agent closes a session.
+- Multi-service invitation page: a warning is now shown when the SMS prefix is missing.
+- Storage quota alert emails now clearly state which threshold (80% or 100%) was reached.
+
+`Tags: fix`
+</Accordion>
+
+<Accordion title="2025-12-10 — Cloud 7.3.13 · Meet 4.42.0: Custom launcher buttons in Meet">
+**New feature — configurable shortcut buttons**
+
+Administrators can now configure **up to 6 custom launcher buttons** per service in Meet. Each button opens a URL in a new tab and can be labelled and ordered independently. Typical use cases: link to a CRM record, open a knowledge base article, or launch an internal tool during a session.
+
+**Bug fix**
+
+- SSO: language fallback now works correctly when the user's preferred language is not available in the platform configuration.
+
+`Tags: new-feature · fix`
+</Accordion>
+
+<Accordion title="2025-11-05 — Cloud 7.3.11: Data retention policy">
+Default data retention periods have been standardized across the platform:
+
+| Data type | Retention period |
+|---|---|
+| Tickets, sessions, stats | 12 months |
+| Media files (recordings, snapshots) | 18 months |
+| Inactive non-admin user accounts on inactive enterprises | 6 months |
+
+SMS prefix enforcement is now applied at send time to prevent misconfigured prefixes from silently generating undeliverable messages.
+
+`Tags: improvement`
+</Accordion>
+
+<Accordion title="2025-09-24 — Cloud 7.3.8 · 7.3.9: Ticket list filter, performance cap">
+**Improvements**
+
+- The ticket list now defaults to the **last 7 days** instead of showing all tickets, significantly improving load time for high-volume accounts.
+- A **warning banner** appears when the result set exceeds 1,000 tickets, prompting agents to narrow the filter.
+
+**Bug fix**
+
+- Multi-participant session statistics export (CSV) now includes all participants correctly.
+
+`Tags: improvement · fix`
+</Accordion>
+
+<Accordion title="2025-08-20 — Cloud 7.3.6: JWT-based SSO">
+The platform now supports **JWT-based Single Sign-On**. Administrators can configure a public key (x509 or RSA) via a new **Custom Domain** tab in SSO settings. The `POST /token` endpoint accepts a JWT signed by your identity provider — no password exchange required.
+
+This enables seamless integration with enterprise IdPs that issue JWT tokens (Okta, Azure AD, etc.).
+
+`Tags: new-feature · security`
+</Accordion>
+
+<Accordion title="2025-08-20 — Cloud 7.3.4: Customizable PDF export template">
+Administrators can now control which sections appear in the **PDF session report** exported from Diag:
+
+- Toggle individual sections on or off (summary, timeline, snapshots, geolocation map, etc.).
+- The **Advanced** tab is now shown first in the service configuration panel for faster access.
+
+`Tags: new-feature · improvement`
+</Accordion>
+
+<Accordion title="2025-07-02 — Cloud 7.3.0 · 7.3.1: Storage quota alerts, MapTiler geocoding">
+**New features**
+
+- **Storage quota alerts**: administrators receive an email notification when storage usage reaches **80%** and again at **100%** of the plan quota.
+- Geocoding for geolocation snapshots now uses **MapTiler** instead of Google Maps — no Google API key required.
+- Webhook URLs can now be saved even when no webhooks are currently active.
+- Supervisors can now create tickets via the API.
+
+`Tags: new-feature · improvement · fix`
+</Accordion>
+
+<Accordion title="2025-04-09 — Cloud 7.2.0: Multi-participant assistance">
+**New feature — multi-participant sessions**
+
+Agents can now **invite multiple people to the same Diag session** simultaneously:
+
+- A new **Participants** section in the ticket panel lists all invited guests and their connection status.
+- Each guest receives their own invitation link; all streams appear in the same session view.
+- A **Join** button lets a second agent join an ongoing session.
+
+**Meet — screen sharing restriction**
+
+Screen sharing in Meet is now restricted to **individual tabs or windows.** Full-desktop capture is no longer offered.
+
+**Quick Invitation**
+
+The portal now shows a dedicated **Quick Invitation** button that replaces the old multi-step flow.
+
+`Tags: new-feature · improvement`
+</Accordion>
+
+<Accordion title="2024-10-30 — Cloud 7.1.0: REST API overhaul">
+The REST API has been significantly updated:
+
+- **Deprecated endpoints removed** — endpoints marked deprecated in 6.x are no longer available.
+- **Routes standardized** — URL patterns are now consistent across all resources (plural nouns, version prefix).
+- **Richer error messages** — validation errors now return field-level detail instead of generic 422 responses.
+- **New query parameters** — several list endpoints now accept additional filtering and sorting parameters.
+
+`Tags: improvement`
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+## Embed
+
+Updates to the embeddable widget, SDK, and integration libraries.
+
+<AccordionGroup>
+
+<Accordion title="2026-06-03 — v3.5.4: Multilingual interface, guest profiles, Design System">
+**Multilingual support**
+
+The Embed interface is now available in Spanish (`es`), Italian (`it`), and German (`de`), in addition to English (`en`), French (`fr`), and Dutch (`nl`). Language is auto-detected from the browser locale and can be overridden with the `?lang=` URL parameter.
+
+**Guest profiles**
+
+Agents can now attach a guest profile (name, email, phone) to a session before sending the invitation. Profile data is saved to the interaction record and visible in session history.
+
+**Design System alignment**
+
+The widget UI has been updated to align with the Apizee Design System — updated typography, spacing, and button styles. No functional changes.
+
+`Tags: new-feature · improvement`
+</Accordion>
+
+<Accordion title="2026-05-20 — Keycloak permission refactor">
+User permissions and role assignments are now managed through **Keycloak**, replacing the previous ad-hoc role system.
+
+- Agent roles are now assigned in the Embed portal under **Administration → Users → Roles**.
+- If you use SAML/Entra ID SSO, verify your identity provider attribute mapping is still correct after the update.
+
+No changes are required for tenants not using SSO. Existing sessions and interaction data are unaffected.
+
+`Tags: improvement · security`
+</Accordion>
+
+<Accordion title="2026-04-15 — v3.5.0 / v3.5.1: Guest tracker, face-to-face mode, security patch">
+**New features (v3.5.0)**
+
+- **Guest tracker**: Agents can now see the guest's current page URL and device type during a session.
+- **Face-to-face mode**: A new layout where both agent and guest cameras are shown side-by-side at equal size.
+- **Photo notifications**: Agents receive an in-app notification when the guest takes a photo.
+- **Transcription speaker names**: Live transcription now labels each speaker by name.
+
+**Breaking changes**
+
+- The `nP` URL parameter and `number_of_participants` postMessage were **removed** — use `interactionTemplate` instead.
+- The `onSessionEnd` callback now receives `{ sessionId, duration, rating }` instead of just `sessionId`.
+- postMessage events now follow the standardized format: `{ key, status, success, payload, timestamp }`.
+
+**Bug fixes (v3.5.1)**
+
+- Fixed a regression (CVE-2026-2386) where guests were unable to join sessions. **Upgrade to v3.5.1 or later immediately if you are on v3.5.0.**
+- Fixed a `429 Too Many Requests` error when sending invitations from Salesforce, Zendesk, or Sandbox integrations.
+
+`Tags: new-feature · fix · breaking-change`
+</Accordion>
+
+<Accordion title="2026-02-25 — Webhook event delivery via Hook0">
+Embed now supports webhook subscriptions through **Hook0**. Configure event subscriptions in **Administration → Webhooks** to receive real-time notifications for session start, session end, invitation sent, and transcription ready events.
+
+All events follow the standardized format: `{ key, status, success, payload, timestamp }`.
+
+`Tags: new-feature`
+</Accordion>
+
+<Accordion title="2026-01-21 — Agent authentication required; session–interaction auto-link">
+**Agent authentication**
+
+Agents must now authenticate with their Apizee credentials before using the Embed widget. Unauthenticated access is no longer permitted.
+
+**Session–interaction auto-link**
+
+Sessions created from the Embed widget are now automatically linked to an interaction record, enabling full session history, file access, and timeline tracking.
+
+`Tags: new-feature · improvement`
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+## Integrations
+
+Updates to Salesforce, Genesys Cloud, and ServiceNow connectors.
+
+<AccordionGroup>
+
+<Accordion title="2026-06-05 — Salesforce: Session activity logged as Task records">
+Video and co-browsing sessions are now **automatically logged as Salesforce Task records** linked to the relevant Contact or Case. Agents no longer need to manually log activity after a session.
+
+- **Task subject:** `Apizee session — {date} — {duration}`
+- **Task status:** Set to `Completed` automatically.
+- Custom field mapping available under **Setup → Apizee → Activity Logging**.
+
+`Tags: new-feature`
+</Accordion>
+
+<Accordion title="2026-05-25 — Genesys: Improved presence synchronization">
+Agent presence in Genesys Cloud is now updated **in real time** when an Apizee session starts or ends (previously, the status update could take up to 30 seconds).
+
+- Agents are marked as "On a session" in Genesys while in an active Apizee video call.
+- Status reverts automatically when all sessions end.
+
+`Tags: improvement`
+</Accordion>
+
+<Accordion title="2026-05-10 — ServiceNow: Incident auto-creation (connector v3.1+)">
+When a video session is initiated from a ServiceNow incident, a **relationship link is automatically created** between the session record and the incident.
+
+- Requires ServiceNow connector **v3.1 or later**.
+- Retroactive linking is not applied to sessions prior to this release.
+
+`Tags: new-feature`
+</Accordion>
+
+<Accordion title="2026-04-20 — Salesforce: Click-to-call from Lightning component">
+The Apizee Lightning component now supports **click-to-call from phone number fields** on Contact, Lead, and Case records. The call is initiated as an Apizee video session.
+
+- Configured under **Setup → Apizee → Click-to-call**.
+- Works with custom phone fields — map any field in the configuration.
+
+`Tags: improvement`
+</Accordion>
+
+<Accordion title="2026-04-01 — Fix: Genesys routing queue not populated on transfer">
+When an agent transferred an active Apizee session to a Genesys routing queue, the queue name was not passed along, causing the transfer to fail silently. **This is now resolved.**
+
+- Affects Genesys Cloud integrations using the transfer-to-queue flow.
+- No configuration changes required — the fix applies automatically.
+
+`Tags: fix`
+</Accordion>
+
+<Accordion title="2026-03-10 — ServiceNow connector v3.1 released">
+The ServiceNow connector has been updated to support the **Vancouver release** of ServiceNow:
+
+- Uses the new Now Platform REST API v2.
+- Supports **scoped applications** — no more global app requirement.
+- Installation now available via the **ServiceNow Store** — no manual import needed.
+
+`Tags: new-feature`
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+<Note>
+  Have a question about a specific release? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Note>

@@ -1,0 +1,200 @@
+---
+title: "Fix Camera and Microphone Issues in Apizee"
+sidebarTitle: "Camera & Mic"
+description: "Resolve camera and microphone problems in Apizee: device not detected, browser permissions, audio distortion, and pre-call device checks."
+---
+
+Camera and microphone issues in Apizee are almost always caused by browser permission settings or a device conflict with another application. Use the steps below to diagnose and resolve them quickly.
+
+---
+
+<AccordionGroup>
+
+<Accordion title="People can't see me (camera not working)">
+Work through the checklist below to restore your video:
+
+- **The camera button in the call toolbar is enabled.** If the camera icon has a line through it, click it to turn your camera on.
+- **You clicked Allow when the browser asked for camera access.** If you dismissed the prompt, see [Allow your browser to access the camera and microphone](#allow-your-browser-to-access-the-camera-and-microphone) below.
+- **The correct camera is selected in Settings.**
+  1. In the session toolbar, open **Settings**.
+  2. Under the **Video** section, choose the camera you want to use.
+  3. Click **Apply**. The page reloads with the new setting.
+- **No other application is using the camera.** Close any other apps that may have your camera open (Teams, Zoom, Citrix, FaceTime, etc.) before joining the session.
+- **On mobile:** If you're using a smartphone, make sure you're not on the back camera when the front camera is expected (or vice versa).
+- **Your operating system allows the browser to access the camera.** See the OS-level permission steps below.
+
+<Note>
+  Still no camera? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Note>
+</Accordion>
+
+<Accordion title="People can't hear me (microphone not working)">
+Work through the checklist below to restore your audio:
+
+- **The microphone button in the call toolbar is enabled.** If the mic icon has a line through it, click it to unmute.
+- **You allowed the browser to use your microphone.** If you blocked it, see [Allow your browser to access the camera and microphone](#allow-your-browser-to-access-the-camera-and-microphone) below.
+- **The correct audio input is selected in Settings.**
+  1. Open **Settings** in the session toolbar.
+  2. Under the **Audio** section, choose the microphone you want to use.
+  3. Click **Apply**.
+- **The correct audio output is selected in Settings.**
+  1. In **Settings → Audio**, choose **Default – Speakers** (or your preferred output device).
+  2. Click **Apply**.
+- **Your physical microphone isn't muted** via a hardware button on the device, headset, or USB hub.
+- **Your device's system settings allow browser microphone access.** See OS-level permissions below.
+- **Reload the page** and try again.
+
+<Note>
+  Still no audio? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals).
+</Note>
+</Accordion>
+
+<Accordion title="Allow your browser to access the camera and microphone">
+If you previously denied camera or microphone access, your browser won't ask again automatically. You need to reset the permission manually.
+
+**In your browser (address bar method):**
+1. Click the **padlock icon** or the camera/microphone icon in your browser's address bar.
+2. Find **Camera** and **Microphone** in the permissions list.
+3. Change both to **Allow**.
+4. Reload the page.
+
+**At the operating system level — Windows:**
+
+<Steps>
+  <Step title="Open Windows Settings">
+    Click **Start**, then click **Settings**.
+  </Step>
+  <Step title="Go to Privacy">
+    Click **Privacy**.
+  </Step>
+  <Step title="Allow camera access">
+    In the left menu, click **Camera**. Make sure **Camera access for this device** is **On**, and that **Allow apps to access your camera** and **Allow desktop apps to access your camera** are both **On**.
+  </Step>
+  <Step title="Allow microphone access">
+    In the left menu, click **Microphone** and repeat the same steps to enable microphone access.
+  </Step>
+  <Step title="Return to your session">
+    Go back to the Apizee session and refresh the page. Your camera and microphone should now work.
+  </Step>
+</Steps>
+
+**At the operating system level — macOS:**
+
+<Steps>
+  <Step title="Open System Preferences">
+    Click the Apple menu and open **System Preferences** (or **System Settings** on macOS Ventura and later).
+  </Step>
+  <Step title="Open Privacy & Security">
+    Click **Privacy & Security**.
+  </Step>
+  <Step title="Grant camera access">
+    Click **Camera** in the left menu and make sure your browser is checked.
+  </Step>
+  <Step title="Grant microphone access">
+    Click **Microphone** and make sure your browser is checked.
+  </Step>
+  <Step title="Grant screen recording access (if needed)">
+    Click **Screen Recording** and make sure your browser is checked if you want to share your screen.
+  </Step>
+  <Step title="Return to your session">
+    Go back to the Apizee session and refresh the page.
+  </Step>
+</Steps>
+</Accordion>
+
+<Accordion title="How do I check my camera and microphone before a session?">
+You can verify your devices before joining a session using the pre-call check built into the Apizee invitation flow.
+
+<Steps>
+  <Step title="Click the link in your invitation">
+    Open the SMS or email invitation and click the session link. The video session page opens.
+  </Step>
+  <Step title="Enter your name">
+    Type your name in the field provided.
+  </Step>
+  <Step title="Allow browser access">
+    When your browser asks for permission to use the camera and microphone, click **Allow**. If you don't allow access, the device check won't work.
+  </Step>
+  <Step title="Check your devices">
+    You'll see a preview of your camera and controls for your microphone. Confirm both are working correctly.
+  </Step>
+  <Step title="Join when ready">
+    When everything looks good, click **Join** to enter the session.
+  </Step>
+</Steps>
+
+<Tip>
+  You can also run a call test before joining by clicking **More → Run call test** on the join screen. This lets you record and play back a short audio clip to check your microphone quality.
+</Tip>
+</Accordion>
+
+<Accordion title="The audio sounds strange, distorted, or echoing">
+Audio quality issues have different causes depending on the symptom.
+
+**Echo (you can hear yourself back):**
+
+Echo happens when your speakers pick up your voice and feed it back through your microphone.
+
+1. Use a **headset** — sound goes directly into your ears and away from the microphone, eliminating the echo.
+2. If you don't have a headset, turn your **speaker volume down** so the microphone doesn't pick up the playback.
+
+**Strident or high-pitched noise:**
+
+This usually occurs when the microphone is too close to the speakers.
+
+1. Turn your speaker volume down.
+2. Move your microphone further away from the speakers.
+
+**Your voice is drowned out by background noise:**
+
+If you're too close or too far from the microphone, your voice quality will suffer. Find the best position by running a call test:
+
+<Steps>
+  <Step title="Open the join screen">
+    Before joining, click **More**, then click **Run call test**.
+  </Step>
+  <Step title="Go to the Recording tab">
+    Navigate to the **Recording** tab in the call test dialog.
+  </Step>
+  <Step title="Record yourself">
+    Click **Start call test** and speak naturally. You can also make typical sounds (keyboard clicks, background noise) to hear what the other person will hear.
+  </Step>
+  <Step title="Play it back">
+    Click **Play** to listen to the recording.
+  </Step>
+  <Step title="Adjust and repeat">
+    If the quality isn't satisfactory, adjust your microphone position and repeat the test.
+  </Step>
+</Steps>
+</Accordion>
+
+<Accordion title="I'm not receiving sound notifications">
+If you're logged in but not hearing notification sounds when a guest joins or a new session arrives:
+
+<Steps>
+  <Step title="Check browser site permissions">
+    Click the **padlock icon** in your browser's address bar.
+  </Step>
+  <Step title="Allow sound and notifications">
+    In the drop-down, set **Camera**, **Microphone**, **Notifications**, and **Sound** all to **Allow**.
+  </Step>
+  <Step title="Check your system volume">
+    Make sure your computer's volume is not muted and that the browser isn't muted in your operating system's sound mixer.
+  </Step>
+  <Step title="Check the portal settings">
+    In your Apizee portal account settings, verify that notification sounds are enabled.
+  </Step>
+</Steps>
+
+<Note>
+  If your browser tab is muted, you won't hear any notifications from Apizee. Right-click the browser tab and select **Unmute tab** if needed.
+</Note>
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+<Note>
+  Still experiencing issues? Contact the [Apizee Support Team](https://apizee.atlassian.net/servicedesk/customer/user/login?destination=portals) for help.
+</Note>
